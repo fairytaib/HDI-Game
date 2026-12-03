@@ -28,11 +28,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .time{display:inline-flex;align-items:center;gap:6px}.time::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
 .time.night::before{background:transparent;box-shadow:inset -4px -2px 0 0 #dfe6ff}
 .prot{background:#2f7a5a;border-radius:4px;padding:0 6px;font-size:13px}
+.hb{display:inline-flex;gap:6px}.hbtn{background:#10200f;border:2px solid #4e7a56;border-radius:6px;padding:2px 10px;min-height:34px;font-size:14px;color:var(--cream)}.hbtn:hover,.hbtn:focus-visible{border-color:var(--gold);outline:none}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px}
+.mbox{background:var(--box);border:4px double var(--cream);border-radius:8px;color:var(--cream);width:min(640px,100%);max-height:calc(100dvh - 24px);display:flex;flex-direction:column}
+.mbox .ph{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:2px solid #2a3060}.mbox h2{margin:0;color:var(--gold);font-size:22px}
+.mbox .pb{overflow:auto;padding:4px 16px 16px;font-size:15px}.mbox h3{margin:14px 0 2px;font-size:16px;color:var(--gold)}.mbox p{margin:0;opacity:.9}
 #hud-party{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
 .pc{background:rgba(0,0,0,.28);border-radius:6px;padding:3px 7px;width:118px;font-size:13px}.pc b{display:block;font-weight:600;white-space:nowrap}.pc small{opacity:.7}
 .bar{display:block;height:5px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;margin-top:2px;position:relative}.bar i{display:block;height:100%;background:var(--hp);transition:width .35s}
 .bar.en i{background:var(--en)}.bar.en em{position:absolute;left:60%;top:0;bottom:0;width:2px;background:var(--gold)}
-.stage{position:relative;width:100%;aspect-ratio:4/3;max-height:74vh;background:#000;border-radius:8px;overflow:hidden;border:3px solid #0a140d}
+.stage{position:relative;width:100%;aspect-ratio:4/3;max-height:max(320px,calc(100vh - 280px));max-height:max(320px,calc(100dvh - 280px));background:#000;border-radius:8px;overflow:hidden;border:3px solid #0a140d}
 #screen{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 .goalbar{padding:8px 6px 2px;font-size:15px;color:#d8e6c8;min-height:1.6em}.goalbar::before{content:"Ziel: ";color:var(--gold)}
 /* boxes */
@@ -108,13 +113,44 @@ button{font:inherit;color:inherit;cursor:pointer}
 #pad{display:none;justify-content:space-between;align-items:center;padding:10px 8px 4px;touch-action:none;user-select:none;-webkit-user-select:none}
 .dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px)}
 .dpad button,.ab button{background:#10200f;border:2px solid #3e6a46;border-radius:10px;color:var(--cream);font-size:18px}
-.dpad [data-k=up]{grid-area:1/2}.dpad [data-k=left]{grid-area:2/1}.dpad [data-k=right]{grid-area:2/3}.dpad [data-k=down]{grid-area:3/2}
+.dpad [data-k=up]{grid-area:1/2}.dpad [data-k=left]{grid-area:2/1}.dpad [data-k=right]{grid-area:2/3}.dpad [data-k=down]{grid-area:3/2}.dpad .dg{font-size:12px;opacity:.75;background:#0c180c}
+.dpad [data-k='up+left']{grid-area:1/1}.dpad [data-k='up+right']{grid-area:1/3}.dpad [data-k='down+left']{grid-area:3/1}.dpad [data-k='down+right']{grid-area:3/3}
 .ab{display:flex;gap:12px;align-items:center}.ab button{width:64px;height:64px;border-radius:50%}.ab .m{width:52px;height:40px;border-radius:10px;font-size:14px}
 @media (pointer:coarse),(max-width:700px){#pad{display:flex}}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;margin-top:20px;font-size:15px}
-.notes h3{margin:0 0 4px;font-size:17px}.notes p{margin:0;opacity:.85}
 [hidden]{display:none!important}
-@media(max-width:600px){.stage{aspect-ratio:3/4;max-height:70vh}.stage.inbattle{aspect-ratio:auto;height:max(88vh,600px);max-height:none}.foe{width:30%}.foe img{max-width:76px}.foe .nm{font-size:12px;line-height:1.2}.cmd button small{display:none}.card{padding:4px 6px}.card .num{margin-top:1px}.b-log{min-height:4.4em;font-size:13px}.b-bottom{grid-template-columns:1fr}#dialog{font-size:16px}.pc{width:100px}#hud-party{margin-left:0}.top p{display:none}}
+/* Phones: the whole game fits the viewport, nothing scrolls */
+@media (max-width:700px),(pointer:coarse) and (max-height:520px){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{position:fixed;inset:0;touch-action:manipulation}
+  .wrap{padding:0;height:100%;max-width:none;display:flex}
+  .top{display:none}
+  .console{flex:1;border-radius:0;display:flex;flex-direction:column;padding:6px 6px max(6px,env(safe-area-inset-bottom));min-height:0;box-shadow:none}
+  .hudbar{padding:2px 2px 6px;font-size:13px;gap:4px 8px}.hudbar .meta{gap:8px;width:100%}.hb{margin-left:auto}.hbtn{min-height:32px;padding:2px 8px;font-size:13px}
+  #hud-party{margin-left:0;gap:4px;width:100%;flex-wrap:nowrap}.pc{flex:1;width:auto;font-size:12px;padding:2px 5px}
+  .stage{flex:1 1 auto;min-height:0;aspect-ratio:auto;max-height:none}
+  .goalbar{font-size:13px;padding:4px 2px 0;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #pad{display:flex;padding:6px 6px 0}
+  .dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px)}.ab button{width:58px;height:58px}
+  body.inbattle #pad,body.inbattle .goalbar{display:none}
+  .battle{gap:4px;padding:6px}.b-foes{min-height:0}.foe{width:30%}.foe img{max-width:72px}.foe .nm{font-size:12px;line-height:1.2}
+  .b-bottom{grid-template-columns:1fr;gap:6px}.b-party{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .card{padding:4px 6px;font-size:12px}.card b{font-size:13px}.card .num{margin-top:1px}.st{font-size:10px}
+  .cmd button{padding:6px 8px;min-height:44px;font-size:14px}.cmd button small{display:none}
+  .b-log{min-height:3.6em;font-size:12.5px;padding:3px 8px}
+  #dialog{font-size:15px;min-height:0;padding:10px 12px 12px}#panel{inset:3%}
+  #title{padding:6%}#title p{font-size:15px}#select{padding:10px}#cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.cc .kv{font-size:12px}
+}
+/* Phones held sideways: pad left and right of the screen */
+@media (pointer:coarse) and (max-height:520px) and (orientation:landscape){
+  .console{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:0 8px}
+  .hudbar{grid-column:1/-1;flex-wrap:nowrap}.hudbar .meta{width:auto}#hud-party{width:auto}
+  .stage{grid-column:2;grid-row:2}.goalbar{display:none}
+  #pad{display:contents}.dpad{grid-column:1;grid-row:2;align-self:center}.ab{grid-column:3;grid-row:2;flex-direction:column-reverse;align-self:center}
+  body.inbattle .dpad,body.inbattle .ab,body.inbattle .hudbar{display:none}
+  .battle{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .b-top{grid-column:1/-1}.b-foes{grid-column:1;grid-row:2}.b-log{grid-column:1;grid-row:3;min-height:3em}.b-bottom{grid-column:2;grid-row:2/4;align-content:start}
+  .foe img{max-width:58px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -123,7 +159,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <header class="top"><h1>Vierzehn Nächte im Waldlager</h1><p>Rundenbasiertes Top-Down-RPG · spielbarer Prototyp</p></header>
   <section class="console" aria-label="Spiel">
     <div class="hudbar">
-      <div class="meta"><b id="hud-day">Tag 1/14</b><span id="hud-time" class="time">Tag</span><span id="hud-money">20 Geld</span><span id="hud-place"></span><span id="hud-prot" class="prot" hidden>Ayat al-Kursi</span></div>
+      <div class="meta"><b id="hud-day">Tag 1/14</b><span id="hud-time" class="time">Tag</span><span id="hud-money">20 Geld</span><span id="hud-place"></span><span id="hud-prot" class="prot" hidden>Ayat al-Kursi</span><span class="hb"><button id="btn-menu" class="hbtn">Menü</button><button id="btn-info" class="hbtn" aria-haspopup="dialog">Info</button></span></div>
       <div id="hud-party"></div>
     </div>
     <div id="stage" class="stage">
@@ -148,16 +184,28 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="goalbar" id="goal">Wähle „Neues Spiel“.</div>
     <div id="pad">
-      <div class="dpad"><button data-k="up" aria-label="Hoch">▲</button><button data-k="left" aria-label="Links">◀</button><button data-k="right" aria-label="Rechts">▶</button><button data-k="down" aria-label="Runter">▼</button></div>
+      <div class="dpad"><button data-k="up+left" class="dg" aria-label="Hoch links">◤</button><button data-k="up" aria-label="Hoch">▲</button><button data-k="up+right" class="dg" aria-label="Hoch rechts">◥</button><button data-k="left" aria-label="Links">◀</button><button data-k="right" aria-label="Rechts">▶</button><button data-k="down+left" class="dg" aria-label="Runter links">◣</button><button data-k="down" aria-label="Runter">▼</button><button data-k="down+right" class="dg" aria-label="Runter rechts">◢</button></div>
       <div class="ab"><button class="m" data-k="KeyM">Menü</button><button data-k="KeyE" aria-label="Aktion">A</button></div>
     </div>
   </section>
-  <section class="notes">
-    <div><h3>Steuerung</h3><p>WASD oder Pfeile laufen, E / Leertaste / Enter sprechen und untersuchen, M öffnet das Menü. Im Kampf: 1–4 für Befehle, Pfeile und Enter für Ziele.</p></div>
-    <div><h3>Speichern</h3><p>Nur beim Speicher-Weisen in der Lager-Moschee — dort lädst du auch. Der Spielstand bleibt in diesem Browser.</p></div>
-    <div><h3>Kampfregeln</h3><p>Zugreihenfolge strikt nach SPD. Energie max. 100, Spezial kostet 60, +15 pro Zug, +35 beim Verteidigen. Waffen: 4 Material-Stufen × Schmiede-Level 1–5.</p></div>
-  </section>
 </main>
+<div id="info" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="info-h">
+  <div class="mbox">
+    <div class="ph"><h2 id="info-h">Info</h2><button id="info-close" class="hbtn">Schließen</button></div>
+    <div class="pb">
+      <h3>Steuerung</h3>
+      <p>Laufen: WASD oder Pfeiltasten. Zwei Richtungen gleichzeitig (z. B. W+A) laufen diagonal; kurze Tipper werden nicht verschluckt.<br>Sprechen und untersuchen: E, Leertaste oder Enter · Menü: M oder Esc · Diese Info: I.<br>Auf dem Handy: Steuerkreuz (Ecken = diagonal), A zum Interagieren.</p>
+      <h3>Kampf</h3>
+      <p>Die Zugreihenfolge richtet sich strikt nach SPD (oben im Kampfbild sichtbar). Befehle: 1 Angriff · 2 Spezial (kostet 60 Energie) · 3 Verteidigen (halber Schaden, +35 Energie) · 4 Items. Energie max. 100, +15 pro Zug. Ziele mit Pfeilen und Enter oder antippen. „Auto“ lässt die Gruppe selbst kämpfen.</p>
+      <h3>Nacht und Dschinn</h3>
+      <p>Unsichtbare Dschinn kann man weder sehen noch treffen. Nachts in den Wald nur mit Schutz (Ayat al-Kursi) und mindestens zu zweit — sonst K.O. Besessene Menschen und Tiere sind nachts geschwächt.</p>
+      <h3>Lager</h3>
+      <p>Zelt: ausruhen, Zeit vergeht. Küche: Zutaten aus dem Wald kochen. Schmiede: Waffen Level 1–5, danach mit Altmetall die nächste Material-Stufe. Lager: Items einlagern. Momo-Kiosk: Snacks wie bei Aldi oder Lidl, nur teurer. Aufgabentafel: Dienste für XP und Geld, Gruppe umstellen.</p>
+      <h3>Speichern</h3>
+      <p>Nur beim Speicher-Weisen in der Lager-Moschee — dort lädst du auch. Der Spielstand bleibt in diesem Browser.</p>
+    </div>
+  </div>
+</div>
 <script>/* =====================================================================
    ENGINE — pure game rules, no DOM. Shared by the browser game and the
    Node balance simulation (sim.js). Everything tunable lives in DATA.
@@ -220,13 +268,14 @@ const ENEMIES = {
   boar:   { name: 'Besessener Keiler',  hp: 64, atk: 19, def: 7, spd: 6,  xp: 12, money: 7,  sprite: 'boar',  spec: 'frenzy', drops: [['Pilze', 0.35]] },
   human:  { name: 'Besessener Wanderer',hp: 52, atk: 15, def: 5, spd: 9,  xp: 12, money: 14, sprite: 'human', spec: 'drain',  drops: [['Altmetall', 0.25]] },
   bear:   { name: 'Besessener Bär',     hp: 140,atk: 28, def: 9, spd: 4,  xp: 32, money: 22, sprite: 'bear',  spec: 'maul',   drops: [['Altmetall', 0.6]] },
+  jinn:   { name: '???',                hp: 9999,atk: 0,  def: 99, spd: 99, xp: 0,  money: 0,  sprite: 'jinn',  spec: 'jinn', invisible: true, drops: [] },
   traitor:{ name: 'Tarek, der Verräter',hp: 1100,atk: 46, def: 12,spd: 10, xp: 120,money: 0,  sprite: 'traitor', spec: 'boss', boss: true, drops: [] },
 };
 function mkEnemy(key, lvl) {
   const b = ENEMIES[key], f = 1 + 0.2 * (lvl - 1), fd = 1 + 0.12 * (lvl - 1);
   const hp = Math.round(b.hp * f);
   return { side: 'e', key, name: b.name, lvl, maxhp: hp, hp, atk: b.atk * f, def: b.def * fd, spd: b.spd + 0.6 * (lvl - 1),
-    spi: 0, wpn: 0, crit: 0.05, possessed: true, boss: !!b.boss, status: {}, turns: 0, defending: false, sprite: b.sprite, spec: b.spec };
+    spi: 0, wpn: 0, crit: 0.05, possessed: true, boss: !!b.boss, invisible: !!b.invisible, status: {}, turns: 0, defending: false, sprite: b.sprite, spec: b.spec };
 }
 
 /* ---------- Items ---------- */
@@ -235,6 +284,9 @@ const ITEMS = {
   'Kräutertee':     { desc: '+60 HP (ein Ziel)', battle: true, target: 'ally', use: (u) => heal(u, 60) },
   'Beereneintopf':  { desc: '+50 Energie (ein Ziel)', battle: true, target: 'ally', use: (u) => { u.en = Math.min(RULES.EN_MAX, u.en + 50); return `${u.name} +50 Energie`; } },
   'Lagerfeuersuppe':{ desc: '+40 HP für alle', battle: true, target: 'party', use: null },
+  'Gummibärchen':   { desc: '+35 HP (ein Ziel)', battle: true, target: 'ally', use: (u) => heal(u, 35) },
+  'Eistee':         { desc: '+40 Energie (ein Ziel)', battle: true, target: 'ally', use: (u) => { u.en = Math.min(RULES.EN_MAX, u.en + 40); return `${u.name} +40 Energie`; } },
+  'Studentenfutter':{ desc: '+25 HP und +25 Energie (ein Ziel)', battle: true, target: 'ally', use: (u) => { const r = heal(u, 25); if (u.hp > 0) u.en = Math.min(RULES.EN_MAX, u.en + 25); return r + ', +25 Energie'; } },
   'Waldkräuter':    { desc: 'Zutat', battle: false },
   'Beeren':         { desc: 'Zutat', battle: false },
   'Pilze':          { desc: 'Zutat', battle: false },
@@ -320,6 +372,7 @@ class Battle {
   }
   /* ---- damage ---- */
   dmg(a, t, mult, type) {
+    if (t.invisible && a.side === 'p') { this.say(`${a.name} schlägt ins Leere — da ist nichts zu sehen!`); return 0; }
     let pow, dv = t.def;
     if (type === 'spi') { pow = (a.spi + a.wpn) * mult; dv *= 0.5; if (t.possessed) pow *= 1.15; }
     else pow = (a.atk + a.wpn) * mult;
@@ -366,6 +419,11 @@ class Battle {
     const taunt = ps.find((p) => p.status.taunt);
     const pick = () => { if (taunt) return taunt; let tot = ps.reduce((s, p) => s + p.aggro, 0), r = rng() * tot;
       for (const p of ps) { r -= p.aggro; if (r <= 0) return p; } return ps[0]; };
+    if (e.spec === 'jinn') { // scripted, unwinnable: invisible Jinn
+      if (e.turns === 1) { const t = pick(), d = Math.round(t.maxhp * 0.35); t.hp = Math.max(1, t.hp - d); this.say(`Eiskalte Krallen aus dem Nichts! ${t.name} verliert ${d} HP.`); }
+      else { ps.forEach((p) => (p.hp = 0)); this.say('Eine ominöse Gestalt hat dich K.O. geschlagen.'); }
+      return;
+    }
     const special = e.boss ? e.turns % 2 === 0 : e.turns % 3 === 0;
     if (!special) return void this.dmg(e, pick(), 1, 'phy');
     if (e.spec === 'frenzy') { this.say(`${e.name} rast vor Jinn-Wut!`); this.dmg(e, pick(), 1.5, 'phy'); }
@@ -399,7 +457,7 @@ function autoCommand(b, u, opt = {}) {
   const can = u.en >= RULES.SPECIAL_COST;
   if (opt.items) {
     const hurt = allies.filter((a) => low(a) < 0.3).sort((a, c) => low(a) - low(c))[0];
-    if (hurt && (u.id === 'shams' || !can)) for (const n of ['Kräutertee', 'Datteln']) if (b.inv[n] > 0) return ['item', { name: n, target: b.units.indexOf(hurt) }];
+    if (hurt && (u.id === 'shams' || !can)) for (const n of ['Kräutertee', 'Gummibärchen', 'Studentenfutter', 'Datteln']) if (b.inv[n] > 0) return ['item', { name: n, target: b.units.indexOf(hurt) }];
   }
   if (u.id === 'shams') { if (can && allies.some((a) => low(a) < 0.6)) return ['special']; return ['attack', ti]; }
   if (u.id === 'souleimen') { if (can && !u.status.taunt && allies.some((a) => a !== u && low(a) < 0.85)) return ['special', ti];
@@ -491,12 +549,14 @@ let mode = 'title';    // title | select | map | dialog | panel | battle | fade
 const P = { x: 0, y: 0, dir: 'down', mv: null, trail: [], step: 0, sinceEnc: 0 };
 function newState(chosen) {
   const members = {}; R.CHAR_IDS.forEach((id) => (members[id] = R.newMember(id)));
-  return { v: 1, chosen, members, party: [chosen], inv: { 'Datteln': 3 }, storage: {}, money: 20, day: 1, time: 'day',
+  return { v: 1, chosen, members, party: [chosen], unlocked: [chosen], inv: { 'Datteln': 3 }, storage: {}, money: 20, day: 1, time: 'day',
     flags: { ayat: 0 }, map: 'mosque', x: 7, y: 7, dir: 'up', chores: { day: 1 }, gathered: { day: 1, taken: [] }, opened: {}, stats: { battles: 0 } };
 }
 const night = () => S.time === 'night';
 const friendsOf = () => R.CHAR_IDS.filter((id) => id !== S.chosen);
-const canRecruit = () => S.flags.rescued || S.day >= 5;
+const canRecruit = () => S.flags.ev1 === 'done' && S.day >= 3;
+const EVENT_ON = () => ['flee', 'running', 'outside1', 'ko', 'inside', 'chosen', 'protected'].includes(S.flags.ev1);
+const unlock = (id) => { if (!S.unlocked.includes(id)) S.unlocked.push(id); };
 const protectedNow = () => S.flags.ayat >= 4;
 
 /* ---------------- SPRITES (procedural pixel art) ---------------- */
@@ -541,6 +601,7 @@ const PAL = {
   tarek: { skin: '#c89064', hair: '#141414', shirt: '#45603a', pants: '#2b2b2b' },
   camper: { skin: '#d4a072', hair: '#3a2412', shirt: '#c9573a', pants: '#3a4a6a' },
   camper2: { skin: '#9a6a44', hair: '#111', shirt: '#3a8ac9', pants: '#444' },
+  momo: { skin: '#c99068', hair: '#2a1a10', shirt: '#2a8a8a', pants: '#3a3a48' },
 };
 const charPal = (id) => R.CHARS[id].colors;
 
@@ -552,9 +613,10 @@ function foeImg(kind) {
   const E = (x, y, rx, ry, f) => { g.fillStyle = f; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
   const Rr = (x, y, w, h, f) => { g.fillStyle = f; g.fillRect(x, y, w, h); };
   const tri = (a, b, cc, f) => { g.fillStyle = f; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineTo(...cc); g.fill(); };
-  E(20, 24, 19, 15, 'rgba(120,70,210,.28)');
+  if (kind !== 'jinn') E(20, 24, 19, 15, 'rgba(120,70,210,.28)');
   const eyes = (y, x1, x2, col = '#d9a8ff') => { Rr(x1, y, 3, 2, col); Rr(x2, y, 3, 2, col); Rr(x1 + 1, y, 1, 1, '#fff'); Rr(x2 + 1, y, 1, 1, '#fff'); };
-  if (kind === 'wolf') {
+  if (kind === 'jinn') { for (let i = 0; i < 6; i++) E(20 + Math.sin(i) * 5, 21 + Math.cos(i * 1.7) * 6, 12 - i, 16 - i * 1.8, 'rgba(190,205,255,0.06)'); Rr(15, 17, 2, 1, 'rgba(235,215,255,.35)'); Rr(23, 17, 2, 1, 'rgba(235,215,255,.35)'); }
+  else if (kind === 'wolf') {
     E(20, 31, 12, 7, '#6d6f78'); Rr(11, 33, 4, 6, '#5a5c64'); Rr(25, 33, 4, 6, '#5a5c64');
     tri([10, 7], [17, 13], [11, 16], '#7d8089'); tri([30, 7], [23, 13], [29, 16], '#7d8089');
     E(20, 18, 10, 9, '#8e9099'); E(20, 24, 6, 5, '#c4c5ca'); Rr(18, 22, 4, 2, '#151515'); Rr(17, 27, 6, 1, '#5a1a1a');
@@ -628,16 +690,16 @@ function buildCamp() {
     { k: 'mosque', x: 2, y: 2, w: 8, h: 5, door: [6, 6] }, { k: 'toilets', x: 11, y: 2, w: 3, h: 3 }, { k: 'kitchen', x: 21, y: 2, w: 6, h: 4 },
     { k: 'board', x: 18, y: 7, w: 1, h: 1 }, { k: 'fire', x: 17, y: 10, w: 2, h: 2 }, { k: 'forge', x: 20, y: 13, w: 4, h: 3 },
     { k: 'storage', x: 25, y: 13, w: 3, h: 3 }, { k: 'ptent', x: 3, y: 13, w: 3, h: 2 }, { k: 'tent', x: 8, y: 13, w: 3, h: 2 },
-    { k: 'tent', x: 3, y: 17, w: 3, h: 2 }, { k: 'tent', x: 8, y: 17, w: 3, h: 2 }, { k: 'tent', x: 21, y: 18, w: 3, h: 2 }];
+    { k: 'tent', x: 3, y: 17, w: 3, h: 2 }, { k: 'tent', x: 8, y: 17, w: 3, h: 2 }, { k: 'tent', x: 21, y: 18, w: 3, h: 2 }, { k: 'kiosk', x: 26, y: 9, w: 3, h: 2 }];
   return { id: 'camp', name: 'Lager Waldquelle', w, h, t, objs, theme: 'camp',
-    warps: [{ x: 6, y: 6, to: 'mosque', tx: 7, ty: 8, dir: 'up' }, { x: 14, y: 0, to: 'forest', tx: 17, ty: 26, dir: 'up', gate: forestGate },
+    warps: [{ x: 6, y: 6, to: 'mosque', tx: 7, ty: 8, dir: 'up', gate: () => { if (S.flags.ev1 !== 'outside1') return true; say([{ who: 'Ustadh Idris', text: 'Erst nachsehen! Ich bringe die Kinder in Sicherheit — geh zum Waldrand im Norden!' }]); return false; } }, { x: 14, y: 0, to: 'forest', tx: 17, ty: 26, dir: 'up', gate: forestGate },
       { x: 15, y: 0, to: 'forest', tx: 18, ty: 26, dir: 'up', gate: forestGate }, { x: 26, y: 17, to: 'bunker', tx: 3, ty: 11, dir: 'up', gate: bunkerGate, when: () => S.flags.revealed }] };
 }
 function buildMosque() {
   const t = fromStrings(['WWWWWWWWWWWWWW', 'WCCCCCCCCCCCCW', 'WCCCCCCCCCCCCW', 'WCCCCCCCCCCCCW', 'WCCCCCCCCCCCCW', 'WCCCCCCCCCCCCW', 'WCCCCCCCCCCCCW', 'WCCCCCCCCCCCCW', 'WCCCCCCCCCCCCW', 'WWWWWWWDWWWWWW']);
   return { id: 'mosque', name: 'Lager-Moschee', w: 14, h: 10, t, theme: 'mosque',
     objs: [{ k: 'mihrab', x: 6, y: 0, w: 2, h: 1, deco: true }, { k: 'mats', x: 1, y: 6, w: 2, h: 2 }, { k: 'lectern', x: 11, y: 3, w: 1, h: 1 }],
-    warps: [{ x: 7, y: 9, to: 'camp', tx: 6, ty: 7, dir: 'down' }] };
+    warps: [{ x: 7, y: 9, to: 'camp', tx: 6, ty: 7, dir: 'down', gate: () => { if (S.flags.ev1 !== 'inside' && S.flags.ev1 !== 'chosen') return true; say([{ who: 'Scheich Harun', text: 'Nicht ohne Schutz! Kommt zuerst zu mir, dann rezitieren wir gemeinsam.' }]); return false; } }] };
 }
 function buildForest() {
   const w = 36, h = 28, t = grid(w, h, 'T'), rnd = R.seeded(42);
@@ -705,6 +767,8 @@ function drawObj(g, o, m) {
     case 'forge': F('#7a7066', 0, 8, W, H - 8); F('#5a524a', 0, 4, W, 6); F('#5a524a', W - 14, -10, 10, 16); F('#ff8a3a', W - 12, -12, 6, 3);
       F('#2a2420', 10, 22, 16, 18); F('#ff6a2a', 13, 30, 10, 6); F('#ffc04a', 16, 32, 4, 3); F('#3a3a40', 36, 34, 18, 6); F('#3a3a40', 40, 40, 10, 6); break;
     case 'storage': F('#9a7448', 0, 8, W, H - 8); F('#7a5634', -2, 2, W + 4, 8); F('#6a4a2a', 16, 20, 16, 28); F('#c9a46a', 4, 34, 10, 10); F('#b08a56', 34, 30, 10, 14); break;
+    case 'kiosk': F('#7a5634', 0, 10, W, H - 10); for (let i = 0; i < W; i += 6) F(i % 12 ? '#f4efe0' : '#2a8a8a', i, 0, 6, 10); F('#5a3e24', 0, 10, W, 2);
+      F('#e6c35a', 6, 16, 6, 6); F('#d0304a', 16, 15, 6, 7); F('#5ab0ff', 26, 16, 5, 6); F('#9ad65a', 35, 15, 6, 7); break;
     case 'board': F('#6a4a2a', 6, 6, 3, 10); F('#8a6a44', 0, 0, 16, 9); F('#f4efe0', 2, 2, 5, 5); F('#f4efe0', 9, 1, 5, 6); break;
     case 'fire': for (const [x, y] of [[2, 22], [6, 26], [20, 24]]) F('#6a4a2a', x, y, 10, 4); F('#555', 10, 16, 12, 4); break;
     case 'ptent': case 'tent': { const cl = o.k === 'ptent' ? (S ? charPal(S.chosen).shirt : '#2f6f4f') : '#d8c89a', dk = o.k === 'ptent' ? '#1e3a2a' : '#a8986a';
@@ -720,15 +784,19 @@ function drawObj(g, o, m) {
 
 /* ---------------- NPCs (data-driven by day/time/flags) ---------------- */
 function npcsFor(mapId) {
-  const L = [], d = S.day, n = night();
+  const L = [], d = S.day, n = night(), e = S.flags.ev1;
   const add = (id, x, y, pal, name, talk, dir = 'down') => L.push({ id, x, y, pal, name, talk, dir });
+  const momo = () => say([{ who: 'Momo', text: 'Na, was brauchst du? Alles, was es sonst nur bei Aldi oder Lidl gibt — direkt hier im Wald. Kostet halt etwas mehr.', choices: [{ t: 'Kiosk öffnen', f: kiosk }, { t: 'Später', f: null }] }]);
   if (mapId === 'camp') {
+    if (e === 'running' || e === 'ko' || e === 'inside' || e === 'chosen' || e === 'protected') return L;
+    if (e === 'outside1') { add('idris', 7, 7, PAL.leader, 'Ustadh Idris', talkLeader); return L; }
     add('idris', n ? 16 : 12, n ? 12 : 9, PAL.leader, 'Ustadh Idris (Lagerleiter)', talkLeader);
     if (d < 12 && !n) add('tarek', 10, 11, PAL.tarek, 'Tarek (Betreuer)', talkTarek);
     add('yasin', 23, 6, PAL.cook, 'Koch Yasin', talkCook);
     add('mustafa', 21, 16, PAL.smith, 'Schmied Mustafa', talkSmith);
-    if (d <= 2 && !n) add('yunus', 16, 13, PAL.camper, 'Yunus (Camper)', () => say([{ who: 'Yunus', text: d === 1 ? 'Ich hab im Wald ein Loch im Boden gesehen! Mit Beton! Tarek hat gesagt, ich soll den Mund halten…' : 'Heute Nacht hat etwas an unserem Zelt gekratzt. Ich… ich geh nachher nochmal gucken.' }]));
-    if (!n) add('musa', 11, 10, PAL.camper2, 'Musa (Camper)', () => say([{ who: 'Musa', text: d < 3 ? 'Betreuer! Spielen wir heute Abend wieder Fußball?' : d < 12 ? 'Wo ist Yunus? Niemand sagt uns was…' : 'Ich hab Angst. Bitte findet Yunus.' }]));
+    add('momo', 27, 11, PAL.momo, 'Momo', momo);
+    if (d <= 2 && !n) add('yunus', 16, 13, PAL.camper, 'Yunus (Camper)', () => say([{ who: 'Yunus', text: d === 1 ? 'Ich hab im Wald ein Loch im Boden gesehen! Mit Beton! Tarek hat gesagt, ich soll den Mund halten…' : 'Gestern Nacht… alle reden so, als wär nichts gewesen. Ich geh nachher nochmal gucken.' }]));
+    if (!n) add('musa', 11, 10, PAL.camper2, 'Musa (Camper)', () => say([{ who: 'Musa', text: d < 2 ? 'Betreuer! Spielen wir heute Abend wieder Fußball?' : d < 3 ? 'Was war das gestern Nacht für ein Geschrei?' : d < 12 ? 'Wo ist Yunus? Niemand sagt uns was…' : 'Ich hab Angst. Bitte findet Yunus.' }]));
     const spots = { souleimen: [8, 10], ruhullah: [20, 10], bilal: [12, 15], sophjan: [19, 6], shams: [24, 7] };
     for (const id of friendsOf()) if (!S.party.includes(id)) add(id, spots[id][0], spots[id][1], charPal(id), R.CHARS[id].name, () => talkFriend(id));
   } else if (mapId === 'mosque') {
@@ -736,6 +804,16 @@ function npcsFor(mapId) {
     add('mahmud', 9, 3, PAL.sage2, 'Scheich Mahmud (Weiser)', () => talkSage(2));
     add('saver', 11, 4, PAL.saver, 'Der Speicher-Weise', talkSaver);
     add('saleh', 3, 7, PAL.nurse, 'Bruder Saleh (Krankenstation)', () => say([{ who: 'Bruder Saleh', text: 'Wer K.O. geht, wird hierher gebracht und gepflegt. Ruh dich im Zelt aus, um HP und Energie ganz aufzufüllen.' }]));
+    if (['inside', 'chosen', 'protected'].includes(e)) { // everyone sheltering inside
+      add('idris', 2, 4, PAL.leader, 'Ustadh Idris', () => say([{ who: 'Ustadh Idris', text: e === 'protected' ? 'Geht. Und bleibt zusammen.' : 'Niemand geht ohne Schutz hinaus.' }]));
+      add('yasin', 12, 2, PAL.cook, 'Koch Yasin', () => say([{ who: 'Koch Yasin', text: 'Ich hab noch nie so ein Geschrei gehört…' }]));
+      add('mustafa', 1, 2, PAL.smith, 'Schmied Mustafa', () => say([{ who: 'Schmied Mustafa', text: 'Wo ist eigentlich Tarek? Der war doch eben noch am Feuer.' }]));
+      add('momo', 12, 6, PAL.momo, 'Momo', () => say([{ who: 'Momo', text: 'Mein Kiosk steht offen da draußen! Egal. Hauptsache, alle sind hier drin.' }]));
+      add('yunus', 11, 7, PAL.camper, 'Yunus', () => say([{ who: 'Yunus', text: 'Das… das war genau da, wo ich das Loch gesehen hab.' }]));
+      add('musa', 12, 8, PAL.camper2, 'Musa', () => say([{ who: 'Musa', text: 'Ich will nach Hause…' }]));
+      const fs = [[5, 6], [6, 6], [8, 6], [9, 6]];
+      friendsOf().filter((id) => !S.party.includes(id)).forEach((id, i) => add(id, fs[i][0], fs[i][1], charPal(id), R.CHARS[id].name, () => say([{ who: R.CHARS[id].name, text: e === 'inside' ? 'Was ist da draußen los?' : 'Wir passen hier auf die Kinder auf. Pass auf dich auf!' }]), 'up'));
+    }
   } else if (mapId === 'bunker' && !S.flags.won) {
     add('tarekboss', 4, 2, PAL.tarek, 'Tarek', talkBoss);
     add('yunus', 2, 1, PAL.camper, 'Yunus', () => say([{ who: 'Yunus', text: 'Holt mich hier raus! Er redet die ganze Zeit mit jemandem, den man nicht sieht…' }]));
@@ -788,7 +866,7 @@ function kitchen() {
     list: () => { add(S.inv, 'Waldkräuter', -3); add(S.inv, 'Beeren', -2); S.money += 25; add(S.inv, 'Datteln', 2); S.flags.listDay = S.day; reward(20, 0, 'Sammelliste'); } });
 }
 function forge() {
-  panel('Schmiede', () => R.CHAR_IDS.map((id) => {
+  panel('Schmiede', () => S.unlocked.map((id) => {
     const m = S.members[id], c = R.upgradeCost(m), inP = S.party.includes(id);
     const btn = !c ? '<span class="tag">Max</span>' : `<button data-a="up" data-v="${id}" ${S.money >= c.money && (S.inv['Altmetall'] || 0) >= c.mat ? '' : 'disabled'}>${c.kind === 'tier' ? 'Neue Stufe' : 'Verbessern'} · ${c.money} G${c.mat ? ` + ${c.mat}× Altmetall` : ''}</button>`;
     return `<div class="row"><div><b>${R.CHARS[id].name}${inP ? ' · in Gruppe' : ''}</b><small>${esc(R.weaponName(m))} · Kraft ${R.weaponPow(m).toFixed(1)}${c && c.kind === 'tier' ? ` → ${R.CHARS[id].weapons[m.tier + 1]}` : ''}</small></div>${btn}</div>`;
@@ -797,6 +875,14 @@ function forge() {
       if (c.kind === 'tier') { m.tier++; m.wlvl = 1; } else m.wlvl++; toast(`${R.weaponName(m)} geschmiedet!`); } });
 }
 const CARRY = 9;
+const KIOSK = [['Datteln', 12, 4], ['Gummibärchen', 18, 2], ['Eistee', 20, 1], ['Studentenfutter', 30, 3]];
+function kiosk() {
+  panel('Momo-Kiosk', () => `<p class="note">„Bis zum nächsten Aldi oder Lidl sind’s 20 Kilometer durch den Wald. Bei mir kostet’s halt ein bisschen mehr.“ — Momo</p>` +
+    KIOSK.map(([n, p, ref]) => { const c = S.inv[n] || 0;
+      return `<div class="row"><div><b>${n}</b><small>${R.ITEMS[n].desc} · dabei ${c}/${CARRY} · bei Aldi oder Lidl ca. ${ref} G</small></div><button data-a="buy" data-v="${n}" ${S.money >= p && c < CARRY ? '' : 'disabled'}>Kaufen · ${p} G</button></div>`; }).join('') +
+    `<p class="note">Dein Geld: ${S.money}</p>`,
+  { buy: (n) => { const k = KIOSK.find((q) => q[0] === n); S.money -= k[1]; add(S.inv, n); toast(`${n} gekauft.`); } });
+}
 function storage() {
   panel('Lager', () => {
     const keys = [...new Set([...Object.keys(S.inv), ...Object.keys(S.storage)])].sort();
@@ -804,6 +890,8 @@ function storage() {
   }, { put: (k) => { add(S.inv, k, -1); add(S.storage, k); }, take: (k) => { add(S.storage, k, -1); add(S.inv, k); } });
 }
 function tent() {
+  if (EVENT_ON()) return say(['Jetzt ist keine Zeit zum Schlafen!']);
+  if (!S.flags.ev1) return say([{ who: 'Dein Zelt', text: 'Ein langer erster Tag. Schlafen legen? (HP und Energie werden aufgefüllt, es wird Nacht.)', choices: [{ t: 'Schlafen legen', f: rest }, { t: 'Noch nicht', f: null }] }]);
   const opts = night() ? [{ t: `Schlafen bis Tag ${S.day + 1}`, f: () => rest() }, { t: 'Lieber nicht', f: null }] : [{ t: 'Bis zum Abend ausruhen (→ Nacht)', f: () => rest() }, { t: 'Lieber nicht', f: null }];
   say([{ who: 'Dein Zelt', text: 'Ausruhen füllt HP und Energie der ganzen Gruppe auf und lässt die Zeit voranschreiten.', choices: opts }]);
 }
@@ -814,14 +902,13 @@ function rest() {
 function menu() {
   let tab = 'gruppe';
   panel('Menü', () => {
-    const tabs = ['gruppe', 'inventar', 'ziele', 'steuerung'].map((t) => `<button data-a="tab" data-v="${t}" class="tab ${t === tab ? 'on' : ''}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
+    const tabs = ['gruppe', 'inventar', 'ziele'].map((t) => `<button data-a="tab" data-v="${t}" class="tab ${t === tab ? 'on' : ''}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
     let body = '';
-    if (tab === 'gruppe') body = R.CHAR_IDS.map((id) => { const m = S.members[id], s = R.stats(m), c = R.CHARS[id];
-      const st = S.party.includes(id) ? 'in Gruppe' : id === S.chosen ? '' : canRecruit() ? 'im Lager' : 'noch nicht verfügbar';
+    if (tab === 'gruppe') body = S.unlocked.map((id) => { const m = S.members[id], s = R.stats(m), c = R.CHARS[id];
+      const st = S.party.includes(id) ? 'in Gruppe' : 'im Lager';
       return `<div class="row"><div><b>${c.name} · ${c.role} · Lv ${m.lvl}</b><small>HP ${m.hp}/${s.hp} · EN ${m.en} · ATK ${s.atk} · DEF ${s.def} · SPD ${s.spd} · GEI ${s.spi} · XP ${m.xp}/${R.xpNext(m.lvl)}<br>${esc(R.weaponName(m))} · Spezial: ${c.special.name} — ${c.special.desc}</small></div><span class="tag">${st}</span></div>`; }).join('');
     if (tab === 'inventar') { const k = Object.keys(S.inv); body = (k.length ? k.map((n) => `<div class="row"><div><b>${n} ×${S.inv[n]}</b><small>${R.ITEMS[n].desc}</small></div>${R.ITEMS[n].battle && n !== 'Lagerfeuersuppe' ? `<button data-a="use" data-v="${n}">Benutzen</button>` : n === 'Lagerfeuersuppe' ? `<button data-a="use" data-v="${n}">Benutzen</button>` : ''}</div>`).join('') : '<p class="note">Leer.</p>') + `<p class="note">Geld: ${S.money}</p>`; }
-    if (tab === 'ziele') body = `<p class="goal">${esc(objective())}</p><p class="note">Ayat al-Kursi: ${S.flags.ayat}/4 Teile gelernt${protectedNow() ? ' — Schutz aktiv' : ''}.<br>Tag ${S.day} von 14. Kämpfe: ${S.stats.battles}.</p>`;
-    if (tab === 'steuerung') body = '<p class="note">Bewegen: WASD / Pfeiltasten · Sprechen/Untersuchen: E, Leertaste oder Enter · Menü: M oder Esc · Im Kampf: 1–4 für Befehle, Pfeile + Enter für Ziele.<br>Speichern & Laden: nur beim Speicher-Weisen in der Lager-Moschee.</p>';
+    if (tab === 'ziele') body = `<p class="goal">${esc(objective())}</p><p class="note">${protectedNow() ? 'Ayat al-Kursi rezitiert — Schutz aktiv (nachts mit 2–3 Personen).' : 'Noch kein Schutz.'}<br>Tag ${S.day} von 14. Kämpfe: ${S.stats.battles}.</p>`;
     return `<div class="tabs">${tabs}</div>${body}`;
   }, { tab: (v) => (tab = v), use: (n) => { if (n === 'Lagerfeuersuppe') S.party.forEach((id) => healMember(id, 40)); else if (n === 'Beereneintopf') { const m = S.members[S.party.slice().sort((a, b) => S.members[a].en - S.members[b].en)[0]]; m.en = Math.min(100, m.en + 50); }
       else { const id = S.party.slice().sort((a, b) => S.members[a].hp / R.stats(S.members[a]).hp - S.members[b].hp / R.stats(S.members[b]).hp)[0]; healMember(id, n === 'Kräutertee' ? 60 : 25); }
@@ -833,11 +920,10 @@ function healMember(id, n) { const m = S.members[id]; m.hp = Math.min(R.stats(m)
 function talkLeader() {
   const d = S.day, w = 'Ustadh Idris';
   if (S.flags.won) return say([{ who: w, text: 'Ihr habt das Lager gerettet. Möge Allah euch belohnen.' }]);
-  if (night() && d < 3) return say([{ who: w, text: 'Nachtruhe! Niemand verlässt nachts das Lager. Ab ins Zelt.' }]);
+  if (S.flags.ev1 === 'outside1') return say([{ who: w, text: 'Geh zum Waldrand im Norden und sieh nach! Ich bringe die Kinder in die Moschee!' }]);
   const t = { 1: ['Willkommen im Lager Waldquelle! Vierzehn Tage Wald, Gemeinschaft und Gebet.', 'Moschee oben links, Küche oben rechts, Schmiede und Lager unten rechts, dein Zelt unten links. Die Aufgabentafel steht neben dem Lagerfeuer.', 'Und der Wald im Norden? Tagsüber gerne. Nachts bleibt jeder im Lager.'],
-    2: ['Irgendjemand verstellt nachts unsere Sachen. Töpfe vor den Zelten, Kratzspuren am Holz. Halt die Augen offen.'],
-    3: ['Yunus ist verschwunden. Ich habe die Eltern noch nicht angerufen — wir suchen zuerst selbst.', 'Geht NICHT nachts in den Wald. Ich meine es ernst.'],
-    4: ['Die Weisen in der Moschee erwarten dich. Lerne, was sie dich lehren — Stück für Stück.'] }[d];
+    2: ['Kein Wort zu den Campern über letzte Nacht. Nur wir, die Weisen und du und dein Begleiter wissen Bescheid.'],
+    3: ['Yunus ist verschwunden. Ich habe die Eltern noch nicht angerufen — wir suchen zuerst selbst.', 'Nachts nur zu zweit oder dritt in den Wald, und nie ohne zu rezitieren.'] }[d];
   if (t) return say(t.map((text) => ({ who: w, text })));
   if (d >= 12) return say([{ who: w, text: S.flags.revealed ? 'Tarek… all die Jahre. Die Luke hinter dem Lager führt hinunter. Holt Yunus zurück!' : 'Bleibt wachsam.' }]);
   return say([{ who: w, text: 'Kein Wort zu den Campern. Nur wir, die Weisen und ihr wisst Bescheid. Tagsüber Höhle und Training, nachts zu zweit oder dritt in den Wald.' }]);
@@ -850,12 +936,9 @@ function talkCook() { say([{ who: 'Koch Yasin', text: 'Bring mir Zutaten aus dem
 function talkSmith() { say([{ who: 'Schmied Mustafa', text: 'Ein Löffel ist auch eine Waffe, wenn man ihn richtig schmiedet. Was soll’s sein?', choices: [{ t: 'Schmiede öffnen', f: forge }, { t: 'Später', f: null }] }]); }
 function talkFriend(id) {
   const c = R.CHARS[id], d = S.day;
-  if (!canRecruit()) {
-    const fl = { 1: 'Schön, dass du wieder dabei bist! Vierzehn Tage, das wird gut.', 2: 'Hast du die Kratzspuren gesehen? Wahrscheinlich ein Fuchs… oder?', 3: `Ich hab mir was gegriffen: ${c.weapons[0]}. Besser als nichts.`, 4: 'Die Weisen haben nach dir gefragt.' }[Math.min(d, 4)];
-    return say([{ who: c.name, text: fl }]);
-  }
+  if (!canRecruit()) return say([{ who: c.name, text: d === 1 ? 'Schön, dass du wieder dabei bist! Vierzehn Tage, das wird gut.' : 'Ich pass hier im Lager auf die Kinder auf. Wenn du mich brauchst — ab Tag 3 bin ich dabei.' }]);
   if (S.party.length >= R.RULES.MAX_PARTY) return say([{ who: c.name, text: `Eure Gruppe ist voll (max. ${R.RULES.MAX_PARTY}). Entlasse erst jemanden an der Aufgabentafel.` }]);
-  say([{ who: c.name, text: `${c.role}. Spezial: ${c.special.name}. Soll ich mitkommen?`, choices: [{ t: `${c.name} mitnehmen`, f: () => { S.party.push(id); P.trail = []; toast(`${c.name} schließt sich an.`); hud(); } }, { t: 'Noch nicht', f: null }] }]);
+  say([{ who: c.name, text: `Soll ich mitkommen?`, choices: [{ t: `${c.name} mitnehmen`, f: () => { S.party.push(id); unlock(id); P.trail = []; toast(`${c.name} (${c.role}) schließt sich an.`); hud(); } }, { t: 'Noch nicht', f: null }] }]);
 }
 function partyManage() { // dismiss via board
   const others = S.party.filter((id) => id !== S.chosen);
@@ -869,19 +952,24 @@ const AYAT = [
   ['wasiʿa kursiyyuhu s-samāwāti wa-l-arḍ … wa-huwa l-ʿaliyyu l-ʿaẓīm', 'Sein Thron umfasst die Himmel und die Erde … Er ist der Erhabene, der Allmächtige.'],
 ];
 function talkSage(n) {
-  const who = n === 1 ? 'Scheich Harun' : 'Scheich Mahmud', a = S.flags.ayat;
-  if (S.day < 4) return say([{ who, text: S.day < 3 ? 'Möge dieses Lager euch näher zueinander und zu Allah bringen. Komm jederzeit zum Lernen.' : 'Ein Kind verschwunden… Komm morgen zu uns. Es gibt etwas, das du lernen musst, bevor du nachts hinausgehst.' }]);
-  if (a >= 4) return say([{ who, text: 'Du trägst Ayat al-Kursi und die Schutz-Suren al-Falaq und an-Nas im Herzen. Geh nie allein — zu zweit oder dritt hält der Schutz die unsichtbaren Jinn fern.' }]);
-  if (n === 1 && a >= 2) return say([{ who, text: 'Die ersten zwei Teile sitzen. Scheich Mahmud lehrt dich den Rest.' }]);
-  if (n === 2 && a < 2) return say([{ who, text: 'Beginne bei Scheich Harun. Eins nach dem anderen.' }]);
-  const [ar, de] = AYAT[a];
-  S.flags.ayat++;
-  const pages = [{ who, text: `Ayat al-Kursi (Sure 2, Vers 255) — Teil ${a + 1} von 4.` }, { who, text: `„${ar}“` }, { who, text: `Bedeutung: ${de}` }];
-  if (S.flags.ayat === 4) pages.push({ who, text: 'Dazu die Suren al-Falaq und an-Nas für den Schutz. Jetzt halten sich die Jinn fern — sie können nur noch durch besessene Menschen und Tiere angreifen, und auch die sind geschwächt.' }, { text: '★ Schutz erlernt: Nachts mit 2–3 Personen in den Wald möglich. Gegner-ATK nachts −15 %.' });
-  else pages.push({ text: `★ Teil ${a + 1}/4 gelernt. Sprich erneut mit den Weisen.` });
+  const who = n === 1 ? 'Scheich Harun' : 'Scheich Mahmud', e = S.flags.ev1;
+  if (e === 'chosen') return n === 1 ? recite() : say([{ who, text: 'Scheich Harun leitet die Rezitation. Geht gemeinsam zu ihm.' }]);
+  if (e === 'inside') return say([{ who, text: 'Ruhig. Erst einmal durchatmen.' }]);
+  if (protectedNow()) return say([{ who, text: n === 1 ? 'Rezitiert vor jeder Nacht gemeinsam. Geht nie allein — zu zweit oder dritt hält der Schutz die unsichtbaren Dschinn fern.' : 'Ayat al-Kursi, al-Falaq und an-Nas. Bewahrt sie im Herzen, nicht nur auf der Zunge.' }]);
+  say([{ who, text: 'Möge dieses Lager euch näher zueinander und zu Allah bringen. Komm jederzeit vorbei.' }]);
+}
+function recite() {
+  const comp = R.CHARS[S.party[1]].name, me = R.CHARS[S.chosen].name;
+  const pages = [{ who: 'Scheich Harun', text: `${me}, ${comp} — setzt euch zu mir. Bevor ihr hinausgeht, sucht ihr gemeinsam Zuflucht bei Allah.` }];
+  AYAT.forEach(([ar, de], i) => pages.push({ who: `Ihr rezitiert gemeinsam · Ayat al-Kursi (2:255), Teil ${i + 1}/4`, text: `„${ar}“ — ${de}` }));
+  pages.push({ who: 'Scheich Harun', text: 'Und dazu die Suren al-Falaq und an-Nas. Jetzt seid ihr nicht allein da draußen.' },
+    { text: '★ Schutz aktiv: Unsichtbare Dschinn halten sich fern, solange ihr mindestens zu zweit seid. Sie können nur noch durch Besessene angreifen — nachts −15 % Gegner-ATK.' },
+    { who: 'Scheich Harun', text: 'Geht. Untersucht gemeinsam den Waldrand im Norden.' });
+  S.flags.ayat = 4; S.flags.ev1 = 'protected';
   say(pages, hud);
 }
 function talkSaver() {
+  if (EVENT_ON()) return say([{ who: 'Der Speicher-Weise', text: 'Nicht jetzt — erst muss diese Nacht überstanden sein.' }]);
   say([{ who: 'Der Speicher-Weise', text: 'Was gewesen ist, schreibe ich nieder. Was willst du?', choices: [{ t: 'Speichern', f: saveGame }, { t: 'Laden', f: loadGame }, { t: 'Nichts', f: null }] }]);
 }
 function saveGame() {
@@ -891,7 +979,10 @@ function saveGame() {
 function readSave() { try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 function loadGame() {
   const s = readSave(); if (!s) return say([{ who: 'Der Speicher-Weise', text: 'Ich habe noch nichts von dir niedergeschrieben.' }]);
-  S = s; MAPS.camp && prerender(MAPS.camp); enterMap(S.map, S.x, S.y, S.dir); mode = 'map'; hud(); toast(`Geladen: Tag ${S.day}.`);
+  S = s;
+  if (!S.unlocked) S.unlocked = [...new Set([S.chosen, ...S.party])];   // migrate v1 saves
+  if (!S.flags.ev1 && (S.day > 1 || S.time === 'night')) { S.flags.ev1 = 'done'; S.flags.ayat = 4; }
+  MAPS.camp && prerender(MAPS.camp); enterMap(S.map, S.x, S.y, S.dir); mode = 'map'; hud(); toast(`Geladen: Tag ${S.day}.`);
 }
 function talkBoss() {
   say([{ who: 'Tarek', text: 'Ihr habt es also hier runter geschafft.' },
@@ -907,72 +998,103 @@ function talkBoss() {
 
 /* ---------------- TIME & DAY EVENTS ---------------- */
 function advanceTime() {
-  if (!night()) { S.time = 'night'; hud(); return say([nightIntro()]); }
+  if (!night()) {
+    S.time = 'night'; hud();
+    if (!S.flags.ev1) { S.flags.ev1 = 'armed'; enterMap('camp', 4, 15, 'down');
+      return say(['Du legst dich schlafen. Das Lager wird still…', '…bis dich etwas hochschrecken lässt. Draußen stimmt etwas nicht.', { text: '★ Verlasse dein Zelt.' }], hud); }
+    return say([nightIntro()]);
+  }
   if (S.day >= 14 && !S.flags.won) return badEnd();
   S.day++; S.time = 'day'; hud(); dayEvent();
 }
 function nightIntro() {
-  const d = S.day;
-  if (d < 3) return 'Die Nacht senkt sich über das Lager. Das Feuer knistert.';
-  if (d === 3) return 'Nacht 3. Irgendwo im Wald ist Yunus. Der Lagerleiter hat es verboten… aber wer weiß.';
-  if (!protectedNow()) return 'Nacht. Ohne Schutz wäre der Wald jetzt tödlich.';
-  if (S.party.length < 2 && S.flags.rescued) return 'Nacht. Allein in den Wald? Der Schutz wirkt nur mit 2–3 Personen.';
-  return 'Nacht. Der Wald wartet.';
+  if (S.party.length < 2) return 'Nacht. Allein in den Wald? Der Schutz wirkt nur mit 2–3 Personen.';
+  return 'Nacht. Ihr rezitiert gemeinsam. Der Wald wartet.';
 }
 function dayEvent() {
   const d = S.day, ev = {
-    2: ['Tag 2. Am Morgen liegen eure Kochtöpfe verstreut vor den Zelten. Tiefe Kratzspuren ziehen sich über die Holzbank am Feuer.', 'In der Nacht hast du Schritte gehört — aber niemand war draußen.'],
-    3: ['Tag 3. Geschrei am Morgen: Yunus ist verschwunden! Sein Schlafsack ist kalt.', 'Ihr Betreuer greift zu dem, was ihr findet: Stein, Wanderstock, Klopapierrolle, Stift und Löffel. Improvisiert — aber besser als nichts.', '★ Waffen der Stufe 1 ausgerüstet. Kämpfe sind jetzt möglich.'],
-    4: ['Tag 4. Du bist in der Moschee aufgewacht. Bruder Saleh hat dich nachts am Waldrand gefunden.', 'Scheich Harun und Scheich Mahmud wollen dich sehen.'],
-    5: S.flags.rescued ? ['Tag 5. Deine vier Freunde wissen jetzt Bescheid. Ustadh Idris bittet euch um Verschwiegenheit, damit unter den Campern keine Panik ausbricht.', '★ Rekrutiere Freunde im Lager (max. 3 in der Gruppe).'] :
-      ['Tag 5. Deine vier Freunde stellen dich zur Rede: „Wir wissen, dass du nachts verschwindest. Wir kommen mit.“', '★ Rekrutiere Freunde im Lager (max. 3 in der Gruppe).'],
+    2: ['Tag 2. Beim Frühstück tut man so, als wäre letzte Nacht nichts gewesen. Ustadh Idris bittet um Schweigen, damit unter den Campern keine Panik ausbricht.', 'Kochtöpfe liegen verstreut vor den Zelten, tiefe Kratzspuren ziehen sich über die Holzbank am Feuer.'],
+    3: ['Tag 3. Geschrei am Morgen: Yunus ist verschwunden! Sein Schlafsack ist kalt.', 'Deine übrigen Freunde lassen sich nicht mehr abwimmeln: „Wir kommen mit.“', '★ Du kannst jetzt im Lager einen weiteren Freund in die Gruppe holen (max. 3).'],
+    4: ['Tag 4. Die Weisen raten: Vor jedem Aufbruch gemeinsam rezitieren — und nie allein gehen.'],
     6: ['Tag 6. Ein Camper erzählt von einer Höhle im Nordwesten des Waldes. Dunkel genug, dass Besessene sich auch tagsüber dort aufhalten.'],
     9: ['Tag 9. Tarek war heute Nacht wieder „auf seiner Runde“. Seine Schuhe sind voller Betonstaub.'],
     12: ['Tag 12. Ustadh Idris hat Tareks Notizbuch gefunden: Pläne eines alten Weltkriegsbunkers — direkt unter dem Lager, hinter dem Vorratsschuppen.', 'Tarek ist verschwunden. Hinter dem Lager steht eine Luke offen.', '★ Der Verräter ist enttarnt. Steig hinab und rette Yunus — bevor Tag 14 endet.'],
   }[d];
-  if (d === 3) S.flags.armed = true;
-  if (d === 12) { S.flags.revealed = true; }
-  if (d >= 5) S.flags.rescued = true;
-  if (d === 4 && !S.flags.ko3) ev && ev.splice(0, 1, 'Tag 4. Scheich Harun und Scheich Mahmud wollen dich sehen.');
-  if (d === 4 && !S.flags.ko3) ev && ev.splice(1, 1);
-  say((ev || [`Tag ${d}. ${d >= 12 ? 'Die Zeit läuft — der Bunker wartet.' : 'Tagsüber: Höhle, Aufgaben, Küche, Schmiede. Nachts: der Wald.'}`]).map((t) => ({ text: t })), hud);
+  if (d === 12) S.flags.revealed = true;
+  say((ev || [`Tag ${d}. ${d >= 12 ? 'Die Zeit läuft — der Bunker wartet.' : 'Tagsüber: Höhle, Aufgaben, Küche, Schmiede, Kiosk. Nachts: der Wald.'}`]).map((t) => ({ text: t })), hud);
 }
 function objective() {
-  const d = S.day, n = night();
+  const d = S.day, n = night(), e = S.flags.ev1;
   if (S.flags.won) return 'Das Lager ist gerettet. Du kannst frei weiterspielen.';
-  if (d === 1) return n ? 'Leg dich im Zelt schlafen.' : 'Lerne das Lager kennen: Lagerleiter, Freunde, Weise, Küche, Schmiede. Erledige Aufgaben von der Tafel. Abends im Zelt ausruhen.';
-  if (d === 2) return 'Etwas stimmt nicht. Sammle tagsüber im Wald, erledige Aufgaben, schlaf im Zelt.';
-  if (d === 3) return n ? 'Bleib im Lager… oder geh in den Wald und finde heraus, was dort lauert.' : 'Yunus ist verschwunden. Sammle Vorräte; abends ausruhen.';
-  if (d === 4 && S.flags.ayat < 4) return `Lerne Ayat al-Kursi bei den Weisen in der Moschee (${S.flags.ayat}/4).`;
-  if (d === 4 && !S.flags.rescued) return n ? 'Wage dich in den Wald.' : 'Ruh dich bis zur Nacht im Zelt aus, dann geh in den Wald.';
-  if (d < 12) return n ? (S.party.length < 2 ? 'Rekrutiere mindestens einen Freund, dann in den Wald.' : 'Nachtexpedition: Kämpfe im Wald, Bär im Tiefen Hain. Schlafen im Zelt.') : 'Tagsüber: Höhle im Nordwesten (Altmetall!), Küche, Schmiede, Aufgaben. Abends ausruhen.';
+  if (!e) return 'Lerne das Lager kennen: Lagerleiter, Moschee, Küche, Schmiede, Momo-Kiosk, Aufgabentafel. Abends im Zelt schlafen legen.';
+  if (e === 'armed') return 'Verlasse dein Zelt.';
+  if (e === 'flee' || e === 'running' || e === 'outside1') return 'Sieh am nördlichen Waldrand nach, was los ist!';
+  if (e === 'ko' || e === 'inside') return 'Wähle, wer dich begleitet.';
+  if (e === 'chosen') return 'Sucht gemeinsam Schutz: Sprecht mit Scheich Harun und rezitiert Ayat al-Kursi.';
+  if (e === 'protected') return 'Verlasst die Moschee und untersucht gemeinsam den nördlichen Waldrand.';
+  if (d === 1) return 'Ruht euch im Zelt aus.';
+  if (d === 2) return n ? 'Nachtexpedition in den Wald — oder schlafen im Zelt.' : 'Sammle im Wald, erledige Aufgaben, schau beim Momo-Kiosk vorbei. Abends ausruhen.';
+  if (d < 12) return n ? (S.party.length < 2 ? 'Nimm mindestens einen Freund mit, dann in den Wald.' : 'Nachtexpedition: Kämpfe im Wald, Bär im Tiefen Hain. Schlafen im Zelt.') : 'Tagsüber: Höhle im Nordwesten (Altmetall!), Küche, Schmiede, Aufgaben. Abends ausruhen.';
   return 'Die Luke hinter dem Vorratsschuppen führt in den Bunker. Rette Yunus und stell Tarek — bis Ende Tag 14.';
 }
 
 /* ---------------- GATES & SPECIAL SEQUENCES ---------------- */
 function forestGate() {
   if (!night()) return true;
-  if (S.day < 3) { say([{ who: 'Ustadh Idris', text: 'Nachtruhe! Niemand geht nachts in den Wald.' }]); return false; }
-  if (S.day >= 4 && protectedNow() && !S.flags.rescued && S.party.length < 2) { setTimeout(rescueBattle, 0); return true; }
+  if (S.flags.ev1 !== 'done') { say(['Nicht jetzt.']); return false; }
   if (!protectedNow() || S.party.length < 2) { setTimeout(oneShot, 0); return true; }
   return true;
 }
 function oneShot() {
   say(['Kaum hast du ein paar Schritte in den Wald gemacht, wird die Luft eiskalt.', 'Kein Laut. Kein Schatten. Etwas Unsichtbares reißt dich von den Füßen.', '— K.O. —'], () => {
-    if (S.day === 3) S.flags.ko3 = true;
-    fade(() => { const nd = respawn(); say([{ who: 'Bruder Saleh', text: S.flags.ayat < 4 ? 'Gegen das, was dich da draußen erwischt hat, hilft kein Stock. Sprich mit den Weisen.' : 'Allein schützt dich die Rezitation nicht genug. Nimm Freunde mit — zu zweit oder zu dritt.' }], () => nd && dayEvent()); });
+    fade(() => { const nd = respawn(); say([{ who: 'Bruder Saleh', text: 'Allein schützt dich die Rezitation nicht genug. Nimm Freunde mit — zu zweit oder zu dritt.' }], () => nd && dayEvent()); });
   });
 }
-function rescueBattle() {
-  say(['Du rezitierst leise. Die Kälte weicht — doch aus dem Unterholz brechen zwei Wölfe mit violett glühenden Augen.'], () => {
-    const helpers = ['souleimen', 'shams', 'ruhullah', 'sophjan', 'bilal'].filter((id) => id !== S.chosen).slice(0, 2);
-    helpers.forEach((id) => { const m = S.members[id]; m.hp = R.stats(m).hp; });
-    startBattle([R.mkEnemy('wolf', 2), R.mkEnemy('wolf', 2), R.mkEnemy('human', 2)], { bg: 'forest', recited: true,
-      allyHelp: { round: 3, members: helpers.map((id) => S.members[id]), text: `${helpers.map((id) => R.CHARS[id].name).join(' und ')} stürmen aus der Dunkelheit herbei!` },
-      onEnd: (win) => { S.flags.rescued = true; S.party = [S.chosen, ...helpers];
-        const t = ['Deine Freunde: „Dachtest du wirklich, wir lassen dich allein gehen?“', `★ ${helpers.map((id) => R.CHARS[id].name).join(' und ')} sind jetzt in deiner Gruppe. Im Lager kannst du die Gruppe umstellen (max. 3; entlassen an der Aufgabentafel).`];
-        if (win) say(t, hud); else fade(() => { respawn(true); say(t, hud); }); } });
+/* ---- First-sleep event: screams, flight to the mosque, scripted loss, companion, recitation ---- */
+let CUT = null;
+function startFirstNight() {
+  S.flags.ev1 = 'flee'; hud();
+  say(['Du schlägst die Zeltplane zurück. Stockdunkel — dunkler als jede Nacht zuvor. Das Lagerfeuer ist erloschen.', 'Überall Schreie! „Hilfe!“ — „Was ist das?!“', 'Camper und Betreuer rennen kopflos zur Moschee.'], () => {
+    S.flags.ev1 = 'running'; mode = 'cutscene';
+    CUT = { t: 0, dur: 2000, tx: 6, ty: 6, runners: npcs.filter((n) => n.id !== 'idris').map((n) => ({ pal: n.pal, sx: n.x, sy: n.y, x: n.x, y: n.y })) };
+    npcs = [];
   });
+}
+function endFlee() {
+  CUT = null; S.flags.ev1 = 'outside1'; S.flags.armed = true; mode = 'map'; hud();
+  const me = R.CHARS[S.chosen];
+  say([{ who: 'Ustadh Idris', text: `Alle in die Moschee! ${me.name}, du bist der Erfahrenste hier draußen. Sieh am Waldrand im Norden nach, was da los ist!` },
+    { text: `★ Du greifst zum Erstbesten, das herumliegt: ${me.weapons[0]}.` }]);
+}
+function firstNightTrigger() {
+  const e = S.flags.ev1;
+  if (e === 'outside1') return say(['Am Waldrand ist es totenstill.', 'Dann: kalter Atem in deinem Nacken. Du drehst dich um — niemand da.'], () =>
+    startBattle([R.mkEnemy('jinn', 1)], { bg: 'forest', koText: 'Eine ominöse Gestalt hat dich K.O. geschlagen.', onEnd: koScene }));
+  if (e === 'protected') return say(['Ihr rezitiert leise. Diesmal weicht die Kälte zurück.', 'Aus dem Unterholz brechen zwei Wölfe mit violett glühenden Augen — besessen!'], () =>
+    startBattle([R.mkEnemy('wolf', 1), R.mkEnemy('wolf', 1)], { bg: 'forest', recited: true, onEnd: (win) => {
+      if (win) { S.flags.ev1 = 'done'; hud(); return say(['Die Wölfe brechen zusammen. Im Lager verstummen die Schreie.', 'Was immer da draußen ist: Es kann euch nicht direkt erreichen — nur durch Besessene.',
+        { who: 'Ustadh Idris', text: 'Kein Wort zu den Campern. Ab in die Zelte — morgen reden wir.' }, { text: '★ Du kannst jetzt im Zelt schlafen. Nachts in den Wald nur zu zweit oder dritt.' }], hud); }
+      fade(() => { R.CHAR_IDS.forEach((id) => { const m = S.members[id]; m.hp = R.stats(m).hp; m.en = 60; }); enterMap('mosque', 7, 8, 'up'); say([{ who: 'Bruder Saleh', text: 'Ihr seid hereingetaumelt. Kurz durchatmen — dann versucht es noch einmal.' }]); });
+    } }));
+}
+function koScene() {
+  S.flags.ev1 = 'ko';
+  fade(() => {
+    R.CHAR_IDS.forEach((id) => { const m = S.members[id]; m.hp = R.stats(m).hp; m.en = 60; });
+    S.flags.ev1 = 'inside'; enterMap('mosque', 7, 8, 'up');
+    const fr = friendsOf();
+    say([{ who: 'Bruder Saleh', text: 'Wir haben dich hereingezogen. Du warst eiskalt — aber du lebst, alhamdulillah.' },
+      { text: `Die Tür fliegt auf: Deine vier Freunde stürmen herein — sie hatten draußen nach versprengten Campern gesucht.` },
+      { who: R.CHARS[fr[0]].name, text: 'Was ist da draußen passiert? Wir kommen mit!' },
+      { who: 'Ustadh Idris', text: 'Nur einer geht mit. Die anderen bleiben hier und schützen die Kinder. Wer begleitet dich?', choices: fr.map((id) => ({ t: `${R.CHARS[id].name} · ${R.CHARS[id].role}`, f: () => pickCompanion(id) })) }]);
+  });
+}
+function pickCompanion(id) {
+  const c = R.CHARS[id];
+  S.party = [S.chosen, id]; unlock(id); S.flags.ev1 = 'chosen'; P.trail = []; hud();
+  say([{ who: c.name, text: `Ich bin dabei. ${c.weapons[0]} hab ich mir schon geschnappt.` },
+    { who: 'Ustadh Idris', text: 'Niemand geht ohne Schutz hinaus. Sucht gemeinsam Zuflucht bei Allah — Scheich Harun wartet vorne.' },
+    { text: `★ ${c.name} (${c.role}) ist beigetreten. Sprecht gemeinsam mit Scheich Harun.` }], hud);
 }
 function bunkerGate() {
   if (S.flags.won) { say(['Der Bunker ist still. Ihr habt hier nichts mehr zu tun.']); return false; }
@@ -1020,7 +1142,7 @@ function board() {
 function reward(xp, money, what) {
   S.money += money; const msgs = [];
   S.party.forEach((id) => msgs.push(...R.gainXp(S.members[id], xp)));
-  friendsOf().filter((id) => !S.party.includes(id)).forEach((id) => R.gainXp(S.members[id], Math.round(xp / 2)));
+  S.unlocked.filter((id) => !S.party.includes(id)).forEach((id) => R.gainXp(S.members[id], Math.round(xp / 2)));
   toast(`${what}: +${xp} XP${money ? `, +${money} Geld` : ''}${msgs.length ? ' · ' + msgs.join(' ') : ''}`); hud();
 }
 
@@ -1037,16 +1159,28 @@ function blocked(x, y) {
   return false;
 }
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
-function tryMove(dir) {
-  P.dir = dir; const [dx, dy] = DIRS[dir], nx = P.x + dx, ny = P.y + dy;
-  const warp = activeWarps().find((w) => w.x === nx && w.y === ny);
-  if (blocked(nx, ny) && !warp) return;
-  P.mv = { fx: P.x, fy: P.y, t: 0 }; P.trail.unshift([P.x, P.y]); P.trail.length = Math.min(P.trail.length, 3);
-  P.x = nx; P.y = ny; P.step++;
+function vecDir(dx, dy) { // facing for the sprite: prefer the most recently pressed axis
+  const ld = dirOf(lastDir); if (ld) { const [a, b] = DIRS[ld]; if ((a && a === dx) || (b && b === dy)) return ld; }
+  return dx ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+}
+function tryMove(dx, dy) {
+  if (S.flags.ev1 === 'armed') { startFirstNight(); return false; }
+  const face = vecDir(dx, dy); P.dir = face;
+  const cand = dx && dy ? [[dx, dy], ...(DIRS[face][0] ? [[dx, 0], [0, dy]] : [[0, dy], [dx, 0]])] : [[dx, dy]];
+  for (const [mx, my] of cand) {
+    const nx = P.x + mx, ny = P.y + my, warp = activeWarps().find((w) => w.x === nx && w.y === ny);
+    if (mx && my && (blocked(P.x + mx, P.y) || blocked(P.x, P.y + my))) continue; // no squeezing past corners
+    if (blocked(nx, ny) && !warp) continue;
+    if (!(mx && my)) P.dir = mx ? (mx > 0 ? 'right' : 'left') : my > 0 ? 'down' : 'up';
+    P.mv = { fx: P.x, fy: P.y, t: 0, dur: mx && my ? 165 : 120 }; P.trail.unshift([P.x, P.y]); P.trail.length = Math.min(P.trail.length, 3);
+    P.x = nx; P.y = ny; P.step++; return true;
+  }
+  return false;
 }
 function arrived(mv) {
   const w = activeWarps().find((q) => q.x === P.x && q.y === P.y);
   if (w) { if (!w.gate || w.gate()) { enterMap(w.to, w.tx, w.ty, w.dir); } else { P.x = mv.fx; P.y = mv.fy; P.trail.shift(); } return; }
+  if (curMap.id === 'camp' && P.y <= 3 && (S.flags.ev1 === 'outside1' || S.flags.ev1 === 'protected')) return firstNightTrigger();
   const tr = curMap.triggers && curMap.triggers.find((q) => q.x === P.x && q.y === P.y && !S.flags[q.id]);
   if (tr) return say([tr.text], () => startBattle(tr.foes.map(([k, l]) => R.mkEnemy(k, l)), { bg: 'bunker', onWin: () => (S.flags[tr.id] = true) }));
   encounterCheck();
@@ -1083,7 +1217,7 @@ function interact() {
   if (m.bear && m.bear.x === fx && m.bear.y === fy && !S.flags.bear) return say(['Ein riesiger Bär schläft hier — seine Augen öffnen sich violett glühend.'], () => startBattle([R.mkEnemy('bear', clamp(S.day - 3, 2, 8)), R.mkEnemy('wolf', clamp(S.day - 4, 1, 7))], { bg: 'cave', onWin: () => (S.flags.bear = true) }));
   if (m.id === 'camp' && S.flags.revealed && fx === 26 && fy === 17) return;
   const o = isObjSolid(m, fx, fy);
-  if (o) ({ kitchen: talkCook, forge: talkSmith, storage, ptent: tent, board, toilets: () => say(['Die Toiletten. Jemand muss sie putzen — siehe Aufgabentafel.']), fire: () => say(['Das Lagerfeuer. Hier sitzen abends alle zusammen.']),
+  if (o) ({ kiosk: () => say([{ who: 'Momo-Kiosk', text: EVENT_ON() ? 'Der Kiosk ist verlassen.' : 'Alles, was es sonst nur bei Aldi oder Lidl gibt.', choices: EVENT_ON() ? [{ t: 'OK', f: null }] : [{ t: 'Einkaufen', f: kiosk }, { t: 'Später', f: null }] }]), kitchen: talkCook, forge: talkSmith, storage, ptent: tent, board, toilets: () => say(['Die Toiletten. Jemand muss sie putzen — siehe Aufgabentafel.']), fire: () => say(['Das Lagerfeuer. Hier sitzen abends alle zusammen.']),
     mosque: () => say(['Die Lager-Moschee. Der Eingang ist unten in der Mitte.']), tent: () => say(['Ein Camper-Zelt.']), mats: () => say(['Krankenlager. Hier wachst du nach einem K.O. auf.']), lectern: () => say(['Das Buch des Speicher-Weisen. Sprich mit ihm, um zu speichern oder zu laden.']), cage: () => {}, cave: () => {} }[o.k] || (() => {}))();
 }
 function gatherSpots() {
@@ -1112,9 +1246,12 @@ const ro = new ResizeObserver(resize); ro.observe($('#stage'));
 function frame(t) {
   const dt = Math.min(50, t - lastT); lastT = t; animT += dt;
   if (mode === 'map') {
-    if (P.mv) { P.mv.t += dt / 130; if (P.mv.t >= 1) { const mv = P.mv; P.mv = null; arrived(mv); } }
-    if (!P.mv && mode === 'map') { const k = heldDir(); if (k) tryMove(k); }
+    if (P.mv) { P.mv.t += dt / P.mv.dur; if (P.mv.t >= 1) { const mv = P.mv; P.mv = null; arrived(mv); } }
+    pump();
   }
+  if (mode === 'cutscene' && CUT) { CUT.t += dt; const k = Math.min(1, CUT.t / CUT.dur);
+    CUT.runners.forEach((r) => { r.x = r.sx + (CUT.tx - r.sx) * k; r.y = r.sy + (CUT.ty - r.sy) * k; });
+    CUT.runners = CUT.runners.filter((r) => Math.abs(r.x - CUT.tx) + Math.abs(r.y - CUT.ty) > 0.4); if (k >= 1) endFlee(); }
   if (curMap && S && mode !== 'title' && mode !== 'select') draw();
   requestAnimationFrame(frame);
 }
@@ -1130,13 +1267,15 @@ function draw() {
   for (const s of choreSpotsOn(m.id)) { const X = s.x * T, Y = s.y * T; if (s.art === 'peg') { F('#8a6a44', X + 7, Y + 6, 2, 8); F('#ddd', X + 6, Y + 5, 4, 2); } else if (s.art === 'dirt') { F('#6a5a3a', X + 3, Y + 8, 10, 5); F('#4a3e28', X + 5, Y + 9, 4, 2); } else { F('rgba(200,190,160,.8)', X + 3, Y + 6, 9, 6); } if (blink) F('#ffe68a', X + 7, Y + 1, 2, 2); }
   for (const s of gatherSpots()) { const X = s.x * T, Y = s.y * T, c = s.item === 'Beeren' ? '#d0304a' : s.item === 'Pilze' ? '#c9a070' : '#9ad65a';
     F('#2f6a28', X + 3, Y + 7, 10, 7); F(c, X + 5, Y + 8, 2, 2); F(c, X + 9, Y + 10, 2, 2); F(c, X + 7, Y + 6, 2, 2); if (blink) F('#fff', X + 12, Y + 4, 1, 1); }
-  if (m.id === 'camp') { const fl = Math.sin(animT / 90); F('#ff7a2a', 17 * T + 10, 10 * T + 10 - fl, 12, 10 + fl); F('#ffd04a', 17 * T + 13, 10 * T + 14, 6, 6); if (S.day >= 2) { F('#3a2a1a', 16 * T + 2, 13 * T + 4, 1, 6); F('#3a2a1a', 16 * T + 5, 13 * T + 3, 1, 7); } }
+  const evDark = m.id === 'camp' && EVENT_ON();
+  if (m.id === 'camp' && !evDark) { const fl = Math.sin(animT / 90); F('#ff7a2a', 17 * T + 10, 10 * T + 10 - fl, 12, 10 + fl); F('#ffd04a', 17 * T + 13, 10 * T + 14, 6, 6); if (S.day >= 2) { F('#3a2a1a', 16 * T + 2, 13 * T + 4, 1, 6); F('#3a2a1a', 16 * T + 5, 13 * T + 3, 1, 7); } }
   if (m.id === 'camp' && S.flags.revealed) { F('#3a3a40', 26 * T, 17 * T + 2, 16, 13); F('#151515', 26 * T + 2, 17 * T + 4, 12, 9); if (blink && !S.flags.won) F('#ffe68a', 26 * T + 7, 16 * T + 10, 2, 2); }
   if (m.chests) for (const c of m.chests) { const X = c.x * T, Y = c.y * T; F('#6a4a2a', X + 2, Y + 5, 12, 10); F(S.opened[c.id] ? '#2a1a10' : '#c9a44a', X + 2, Y + 4, 12, 3); F('#e6c35a', X + 7, Y + 8, 2, 3); }
   if (m.vein) { const X = m.vein.x * T, Y = m.vein.y * T; F('#6a6a70', X + 2, Y + 3, 12, 10); F(S.flags.veinDay === S.day ? '#555' : '#b8c0c8', X + 5, Y + 6, 3, 2); F(S.flags.veinDay === S.day ? '#555' : '#d0d8e0', X + 9, Y + 8, 2, 2); }
   if (m.bear && !S.flags.bear) { const X = m.bear.x * T, Y = m.bear.y * T; F('#3f2a1c', X - 2, Y + 4, 20, 12); F('#4e3423', X + 10, Y + 2, 9, 9); F('#33221a', X + 11, Y + 1, 3, 3); F(blink ? '#c58bff' : '#3f2a1c', X + 15, Y + 5, 2, 1); }
   const actors = npcs.map((n) => ({ y: n.y * T, d: () => drawChar(g, n.pal, n.dir, 0, ox + n.x * T, oy + n.y * T) }));
   const walk = P.mv ? Math.floor(mt * 2) % 2 : 0;
+  if (CUT) CUT.runners.forEach((r) => actors.push({ y: r.y * T, d: () => drawChar(g, r.pal, r.x > r.sx ? 'right' : r.x < r.sx ? 'left' : 'up', Math.floor(animT / 120) % 2, ox + r.x * T, oy + r.y * T) }));
   S.party.slice(1).forEach((id, i) => {
     const to = P.trail[i], from = P.trail[i + 1] || to; if (!to) return;
     const fx = (P.mv ? from[0] + (to[0] - from[0]) * mt : to[0]) * T, fy = (P.mv ? from[1] + (to[1] - from[1]) * mt : to[1]) * T;
@@ -1147,13 +1286,13 @@ function draw() {
   actors.push({ y: ppy, d: () => drawChar(g, charPal(lead), P.dir, walk, ox + ppx, oy + ppy) });
   actors.sort((a, b) => a.y - b.y).forEach((a) => a.d());
   // darkness & lights
-  const dk = m.dark ? (m.theme === 'bunker' ? 0.62 : 0.84) : night() && m.theme !== 'mosque' ? (m.theme === 'forest' ? 0.8 : 0.58) : night() ? 0.25 : 0;
+  const dk = evDark ? 0.86 : m.dark ? (m.theme === 'bunker' ? 0.62 : 0.84) : night() && m.theme !== 'mosque' ? (m.theme === 'forest' ? 0.8 : 0.58) : night() ? 0.25 : 0;
   if (dk) {
     dg.globalCompositeOperation = 'source-over'; dg.clearRect(0, 0, VW, VH); dg.fillStyle = `rgba(6,10,30,${dk})`; dg.fillRect(0, 0, VW, VH);
     dg.globalCompositeOperation = 'destination-out';
     const light = (x, y, r) => { const gr = dg.createRadialGradient(x, y, 4, x, y, r); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); dg.fillStyle = gr; dg.fillRect(x - r, y - r, r * 2, r * 2); };
-    light(ox + ppx + 8, oy + ppy + 8, m.theme === 'cave' ? 52 : 64 + (S.party.length - 1) * 8);
-    if (m.id === 'camp') light(ox + 18 * T, oy + 11 * T, 70 + Math.sin(animT / 120) * 3);
+    light(ox + ppx + 8, oy + ppy + 8, evDark ? 44 : m.theme === 'cave' ? 52 : 64 + (S.party.length - 1) * 8);
+    if (m.id === 'camp' && !evDark) light(ox + 18 * T, oy + 11 * T, 70 + Math.sin(animT / 120) * 3);
     g.drawImage(dark, 0, 0);
   }
 }
@@ -1179,7 +1318,7 @@ function startBattle(foes, opt = {}) {
   S.stats.battles++;
   BO = opt; B = new R.Battle(S.party.map((id) => S.members[id]), foes, { recited: opt.recited, inv: S.inv, allyHelp: opt.allyHelp });
   UI = { mode: 'wait', cur: null, sel: 0, auto: UI.auto, item: null, logN: 0, hp: null };
-  mode = 'battle'; $('#stage').classList.add('inbattle'); const el = $('#battle'); el.hidden = false; el.className = 'battle bg-' + (opt.bg || 'forest');
+  mode = 'battle'; document.body.classList.add('inbattle'); const el = $('#battle'); el.hidden = false; el.className = 'battle bg-' + (opt.bg || 'forest');
   $('#b-log').innerHTML = `<p>${opt.boss ? 'Endkampf!' : 'Besessene greifen an!'}${opt.recited ? ' Die Rezitation schwächt sie (−15 % ATK).' : ''}</p>`;
   renderBattle(); setTimeout(bStep, 500);
 }
@@ -1246,29 +1385,38 @@ $('#b-auto').addEventListener('click', () => { UI.auto = !UI.auto; renderBattle(
 function bStep2() { const [c, a] = R.autoCommand(B, UI.cur, { items: true }); doAct(c, a); }
 function endBattle(win) {
   const r = B.finish(); UI.mode = 'done'; renderBattle();
-  const party = S.party, benched = friendsOf().filter((id) => !party.includes(id) && (S.flags.rescued || S.day >= 5));
+  const party = S.party, benched = S.unlocked.filter((id) => !party.includes(id));
   if (win) { S.money += r.money; r.drops.forEach((d) => add(S.inv, d)); benched.forEach((id) => R.gainXp(S.members[id], Math.round(r.xp / 2))); }
   const lines = win ? [`Sieg! +${r.xp} XP für jeden, +${r.money} Geld.`, r.drops.length ? `Beute: ${r.drops.join(', ')}.` : '', ...r.msgs, benched.length ? 'Freunde im Lager trainieren mit (+50 % XP).' : ''] :
-    BO.allyHelp || (BO.onEnd && !BO.boss) ? ['Ihr geht zu Boden…'] : ['Eure Gruppe ist K.O.…', 'Ihr erwacht in der Lager-Moschee. Die Hälfte des Geldes ist weg.'];
+    BO.koText ? [BO.koText] : BO.onEnd && !BO.boss ? ['Ihr geht zu Boden…'] : ['Eure Gruppe ist K.O.…', 'Ihr erwacht in der Lager-Moschee. Die Hälfte des Geldes ist weg.'];
   $('#b-cmd').innerHTML = `<div class="res ${win ? 'win' : 'lose'}">${lines.filter(Boolean).map((l) => `<p>${esc(l)}</p>`).join('')}<button data-res="1"><b>Weiter</b></button></div>`;
   UI.win = win; setTimeout(() => { const b = $('#b-cmd [data-res]'); b && b.focus(); }, 50);
 }
 function closeBattle() {
-  const win = UI.win, opt = BO; $('#battle').hidden = true; $('#stage').classList.remove('inbattle'); B = null; mode = 'map'; hud();
+  const win = UI.win, opt = BO; $('#battle').hidden = true; document.body.classList.remove('inbattle'); B = null; mode = 'map'; hud();
   if (opt.onEnd) return opt.onEnd(win);
   if (win) { opt.onWin && opt.onWin(); hud(); return; }
   S.money = Math.floor(S.money / 2); fade(() => { const nd = respawn(); say([{ who: 'Bruder Saleh', text: 'Man hat euch bewusstlos hergebracht. Ruht euch aus und kocht euch etwas Stärkendes.' }], () => nd && dayEvent()); });
 }
 
 /* ---------------- INPUT ---------------- */
-const held = new Set();
+const held = new Set();   // every direction source currently down (key codes and touch-pad names)
 const KEYDIR = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
-let lastDir = null;
-function heldDir() { if (lastDir && held.has(lastDir)) return KEYDIR[lastDir] || lastDir; for (const k of held) if (KEYDIR[k] || DIRS[k]) return KEYDIR[k] || k; return null; }
+let lastDir = null, buf = null; // buf: a tap that was released before it could move — replayed once
+const dirOf = (k) => KEYDIR[k] || (DIRS[k] ? k : null);
+function heldVec() {
+  const on = {}; for (const k of held) { const d = dirOf(k); if (d) on[d] = true; }
+  const dx = (on.right ? 1 : 0) - (on.left ? 1 : 0), dy = (on.down ? 1 : 0) - (on.up ? 1 : 0);
+  return dx || dy ? { dx, dy } : null;
+}
+function pump() { if (mode !== 'map' || P.mv || !S) return; const v = heldVec() || buf; buf = null; if (v) tryMove(v.dx, v.dy); }
+function pressDir(k) { held.add(k); lastDir = k; const [dx, dy] = DIRS[dirOf(k)]; const v = heldVec(); buf = v || { dx, dy }; pump(); }
 const isOk = (c) => c === 'KeyE' || c === 'Space' || c === 'Enter' || c === 'NumpadEnter';
 addEventListener('keydown', (e) => {
   const c = e.code; if (KEYDIR[c] || isOk(c)) e.preventDefault();
-  if (KEYDIR[c]) { held.add(c); lastDir = c; }
+  if (mode === 'info') { if (c === 'Escape' || c === 'KeyI' || isOk(c)) closeInfo(); return; }
+  if (c === 'KeyI' && !e.repeat && mode !== 'fade' && mode !== 'cutscene') return openInfo();
+  if (KEYDIR[c]) { if (mode === 'map') { if (!e.repeat) pressDir(c); } else { held.add(c); lastDir = c; } }
   if (e.repeat && !KEYDIR[c]) return;
   if (mode === 'map') { if (isOk(c) && !P.mv) interact(); if (c === 'KeyM' || c === 'Escape') menu(); }
   else if (mode === 'dialog' && D) { const p = D.pages[D.i];
@@ -1297,11 +1445,23 @@ function battleKey(c) {
 $('#dialog').addEventListener('click', (e) => { if (mode !== 'dialog') return; const b = e.target.closest('[data-c]'); if (b) return advance(+b.dataset.c); if (!D.pages[D.i].choices) advance(); });
 document.querySelectorAll('#pad [data-k]').forEach((b) => {
   const k = b.dataset.k;
-  b.addEventListener('pointerdown', (e) => { e.preventDefault();
-    if (DIRS[k]) { if (mode === 'battle' || mode === 'dialog') return dispatchEvent(new KeyboardEvent('keydown', { code: { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' }[k] })); held.add(k); lastDir = k; }
-    else dispatchEvent(new KeyboardEvent('keydown', { code: k })); });
-  const up = () => held.delete(k); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
+  const parts = k.split('+'); // diagonal pad buttons hold two directions
+  b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.setPointerCapture && b.setPointerCapture(e.pointerId);
+    if (DIRS[parts[0]]) {
+      if (mode !== 'map') { if (parts.length === 1) dispatchEvent(new KeyboardEvent('keydown', { code: { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' }[k] })); return; }
+      parts.forEach((p) => held.add(p)); lastDir = parts[0]; const v = heldVec(); if (v) buf = v; pump();
+    } else dispatchEvent(new KeyboardEvent('keydown', { code: k })); });
+  const up = () => parts.forEach((p) => held.delete(p)); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
 });
+
+/* ---------------- INFO MODAL & HUD BUTTONS ---------------- */
+let infoPrev = null;
+function openInfo() { if (mode === 'info') return; infoPrev = mode; mode = 'info'; held.clear(); $('#info').hidden = false; $('#info-close').focus(); }
+function closeInfo() { $('#info').hidden = true; mode = infoPrev || 'map'; infoPrev = null; }
+$('#btn-info').addEventListener('click', openInfo);
+$('#info-close').addEventListener('click', closeInfo);
+$('#info').addEventListener('click', (e) => { if (e.target.id === 'info') closeInfo(); });
+$('#btn-menu').addEventListener('click', () => { if (mode === 'map') menu(); else if (mode === 'panel') closePanel(); });
 
 /* ---------------- TITLE / SELECT / DEBUG ---------------- */
 function showTitle() { mode = 'title'; $('#title').hidden = false; $('#select').hidden = true; $('#battle').hidden = true; $('#dialog').hidden = true; }
@@ -1318,7 +1478,7 @@ function startGame(id) {
   S = newState(id); prerender(MAPS.camp); $('#select').hidden = true; enterMap('mosque', 7, 7, 'up'); mode = 'map'; resize(); hud();
   say([{ who: 'Scheich Harun', text: `Assalamu alaikum, ${R.CHARS[id].name}. Willkommen zurück im Lager Waldquelle — vierzehn Tage, und du bist einer unserer fünf erfahrenen Betreuer.` },
     { who: 'Scheich Harun', text: 'Neben mir sitzt der Speicher-Weise. Nur bei ihm kannst du deinen Fortschritt niederschreiben oder wieder aufschlagen.' },
-    { text: 'Steuerung: WASD/Pfeile laufen · E/Leertaste sprechen · M Menü. Auf dem Handy: Steuerkreuz unter dem Bild.' }]);
+    { text: 'Tipp: Steuerung und Regeln findest du jederzeit über „Info“ oben rechts.' }]);
 }
 $('#btn-sim').addEventListener('click', () => {
   const out = $('#simout'); out.hidden = false; out.innerHTML = '<p>Simuliere 3 × 8 Szenarien à 400 Kämpfe…</p>';
@@ -1330,7 +1490,7 @@ $('#btn-sim').addEventListener('click', () => {
 });
 
 initMaps(); showTitle(); requestAnimationFrame(frame);
-window.__game = { get S() { return S; }, get mode() { return mode; }, get P() { return P; }, startGame, enterMap, startBattle, advanceTime, interact, R };
+window.__game = { get S() { return S; }, get mode() { return mode; }, get P() { return P; }, get npcs() { return npcs; }, startGame, enterMap, startBattle, advanceTime, interact, R };
 })();
 </script>
 </body>
