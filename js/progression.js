@@ -630,10 +630,7 @@ function onArrive(m, x, y) {
   return false;
 }
 function gather(sp) {
-  const lead = S.members[S.party[0]];
-  if (lead.en < R.GATHER_COST) return toast('Zu erschöpft zum Sammeln. Lauf ein Stück, um Energie zu sammeln.');
-  lead.en -= R.GATHER_COST;
-  S.gathered.taken.push(sp.i); const k = 1 + (Math.random() < 0.4 ? 1 : 0); add(S.inv, sp.item, k); toast(`+${k} ${sp.item} (−${R.GATHER_COST} Energie)`); hud(); checkGather();
+  S.gathered.taken.push(sp.i); const k = 1 + (Math.random() < 0.4 ? 1 : 0); add(S.inv, sp.item, k); toast(`+${k} ${sp.item}`); hud(); checkGather();  // Aufheben kostet keine Energie
 }
 function openChest(c) {
   if (S.opened[c.id]) return toast('Leer.');
@@ -683,7 +680,7 @@ const OBJ = {
   block: () => say(['Ein Hackklotz.']), stollen: () => say(['Ein vermauerter Stolleneingang. Ein Spalt führt ins Dunkel.']), cave: () => say(['Der Höhleneingang. Kalte Luft weht heraus.']),
   stump: () => { if (S.flags.axe || S.flags.ev1 !== 'clearing') return toast(S.flags.axe ? 'Ein alter Baumstumpf.' : 'Eine Axt steckt im Stumpf.'); S.flags.axe = true; hud(); say(['Du ziehst die Axt aus dem Baumstumpf. Schwer, aber gut in der Hand.']); },
   log: (o) => { if (S.flags.logs.includes(o.log.id)) return; if (!S.flags.axe) return say(['Ein umgestürzter Stamm. Ohne Axt geht hier nichts — sie steckt im Baumstumpf.']);
-    const lead = S.members[S.party[0]]; lead.en = Math.max(0, lead.en - R.GATHER_COST); S.flags.logs.push(o.log.id); reward(10, 0, `Stamm zerlegt (${S.flags.logs.length}/3)`); },
+    S.flags.logs.push(o.log.id); reward(10, 0, `Stamm zerlegt (${S.flags.logs.length}/3)`); },
   pile: () => { if (qSpot('woodpile')) return; if (S.flags.stacked) return toast('Ordentlich gestapelt.'); if (!U.logsFallen(S) || S.flags.logs.length < 3) return say([`Hier kommt das Holz hin. ${U.logsFallen(S) ? `Erst alle Stämme zerlegen (${S.flags.logs.length}/3).` : ''}`]); S.flags.stacked = true; finishClearing(); },
   vein: () => { if (S.flags.veinDay === S.day) return toast('Die Erzader ist für heute ausgeschöpft.'); S.flags.veinDay = S.day; add(S.inv, 'Altmetall'); toast('Altes Metall aus der Wand gebrochen: +1 Altmetall'); },
   bear: () => say(['Ein riesiger Bär schläft hier — seine Augen öffnen sich, tiefrot glühend.'], () => startBattle([{ key: 'bear', lvl: U.clamp(S.day - 3, 2, 8) }], { bg: 'cave', onWin: () => (S.flags.bear = true) })),
