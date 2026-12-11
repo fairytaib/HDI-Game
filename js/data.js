@@ -37,7 +37,7 @@ const RULES = {
   WALK_REGEN: 1,                       // +1 Energie pro gelaufenem Feld (im Stehen 0)
   SPRINT_COST: 1,                      // Sprinten (Umschalt / B) kostet 1 Energie pro Feld …
   SPRINT_SPEED: 1.7,                   // … ist dafür 1,7× so schnell und regeneriert nicht
-  GATHER_COST: 4,                      // Sammeln, Holzhacken, Erz brechen
+  GATHER_COST: 0,                      // V8.5: Aufheben, Sammeln, Holzhacken und Erz brechen kosten keine Energie
   BUFF_MS: 30 * 60 * 1000,             // 30 Minuten echte Spielzeit (pausiert in Menüs)
   BUFF: {
     soup:  { walk: 3, combat: 5,  name: 'Pilzsuppe' },
