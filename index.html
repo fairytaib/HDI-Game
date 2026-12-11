@@ -3,15 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vierzehn Nächte im Waldlager</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<title>Sommerzeltlager: Schatten im Wald</title>
+<link rel="stylesheet" href="css/styles.css">
+<!-- Reihenfolge: Konstanten → Daten → Welt → Grafik → Figuren → Systeme → Oberfläche → Game-Loop (ohne Bundler, läuft auch per file://) -->
+<script defer src="js/config.js"></script>
+<script defer src="js/data/characters.js"></script>
+<script defer src="js/data/items_quests.js"></script>
+<script defer src="js/data/enemies.js"></script>
+<script defer src="js/world/maps.js"></script>
+<script defer src="js/graphics/sprites.js"></script>
+<script defer src="js/world/entities.js"></script>
+<script defer src="js/systems/combat.js"></script>
+<script defer src="js/systems/progression.js"></script>
+<script defer src="js/ui/ui_manager.js"></script>
+<script defer src="js/main.js"></script>
 </head>
 <body>
 <main class="wrap">
-  <header class="top"><h1>Vierzehn Nächte im Waldlager</h1><p>Rundenbasiertes Top-Down-RPG · V6</p></header>
+  <header class="top"><h1>Sommerzeltlager: Schatten im Wald</h1><p>Rundenbasiertes Top-Down-RPG · <span id="ver">V8.6</span></p></header>
 
   <section class="console" aria-label="Spiel">
     <!-- ================= HUD ================= -->
@@ -24,7 +33,7 @@
         <span id="hud-prot" class="chip prot" hidden>Ayat al-Kursi</span>
         <span id="hud-buff" class="chip buff" hidden></span>
         <span id="hud-torch" class="chip torch" hidden><i></i><span>Fackel</span></span>
-        <span class="hb"><button id="btn-menu" class="hbtn">Menü</button><button id="btn-pause" class="hbtn" aria-label="Pause">Pause</button><button id="btn-info" class="hbtn" aria-haspopup="dialog">Info</button></span>
+        <span class="hb"><button id="btn-admin" class="hbtn admin" hidden title="Admin- / Kreativ-Werkzeug">🛠</button><button id="btn-menu" class="hbtn" title="Gruppe & Inventar (P)">Gruppe</button><button id="btn-pause" class="hbtn" aria-label="Pause">Pause</button><button id="btn-info" class="hbtn" aria-haspopup="dialog">Info</button></span>
       </div>
       <div id="hud-party" aria-label="Gruppe: HP und Energie"></div>
     </div>
@@ -35,37 +44,54 @@
       <div id="dialog" hidden></div>
       <div id="panel" hidden></div>
 
-      <!-- Rundenkampf -->
+      <!-- Rundenkampf: Dämmerungs-Waldlichtung -->
       <div id="battle" class="battle" hidden>
+        <div class="b-sky"></div><div class="b-flies"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="b-top"><span id="b-round"></span><div id="b-queue" aria-label="Zugreihenfolge nach SPD"></div><button id="b-auto">Auto: aus</button></div>
         <div id="b-foes" class="b-foes"></div>
         <div id="b-log" class="b-log" aria-live="polite"></div>
         <div class="b-bottom"><div id="b-party" class="b-party"></div><div id="b-cmd" class="cmd"></div></div>
+        <div id="b-pops" class="b-pops" aria-hidden="true"></div>
       </div>
 
-      <!-- Titel- und Speichermenü -->
+      <!-- Startbildschirm: Lagerfeuer-Szene, fünf Betreuer, Speicherstände -->
       <div id="title" class="overlay title">
+        <canvas id="title-fire" aria-hidden="true"></canvas>
         <div class="t-head">
-          <h2>Vierzehn Nächte im Waldlager</h2>
-          <p>Ein islamisches Sommer-Jugendlager im Wald. Fünf erfahrene Betreuer. Ein verschwundenes Kind — und ein Verräter, der seit dem ersten Tag einen alten Bunker unter dem Lager vorbereitet.</p>
+          <h2>Sommerzeltlager: Schatten im Wald</h2>
+          <p class="t-intro">Ein islamisches Sommer-Jugendlager im Wald. Fünf erfahrene Betreuer. Ein verschwundenes Kind — und ein Verräter, der seit dem ersten Tag einen alten Bunker unter dem Lager vorbereitet.</p>
           <div class="btns">
             <button id="btn-new" class="big primary">Neues Spiel</button>
             <button id="btn-load" class="big">Spielstand laden</button>
-            <button id="btn-title-info" class="big">Info</button>
-            <button id="btn-sim" class="big quiet">Balance-Test</button>
+            <button id="btn-demo" class="big">Balance-Demo</button>
+            <button id="btn-title-admin" class="big quiet">🛠️ Admin / Kreativ-Tool</button>
+            <button id="btn-title-info" class="big quiet">Info</button>
           </div>
-          <p id="build-note" class="note" hidden></p>
         </div>
         <div class="t-slots" id="title-slots" hidden>
           <h3>Speicherstände</h3>
           <ol id="slot-list" class="slots" aria-label="Speicherstände"></ol>
-          <p class="note">Auto-Speicherpunkt bei jedem Tageswechsel und nach wichtigen Ereignissen. Manuell speichern: Pause-Menü oder beim Speicher-Weisen im Moschee-Zelt.</p>
+          <p class="note">Auto-Speicherpunkt bei jedem Tageswechsel und nach wichtigen Ereignissen. Manuell: Pause-Menü (Esc) oder beim Speicher-Weisen im Moschee-Zelt.</p>
         </div>
-        <div id="simout" hidden></div>
+        <div class="showcase-wrap"><p id="showcase-hint" class="note">Die fünf Betreuer — klicke auf einen, um mit ihm zu spielen.</p><div id="showcase" class="showcase" aria-label="Die fünf Betreuer"></div></div>
       </div>
 
-      <!-- Charakterwahl -->
-      <div id="select" class="overlay" hidden><h2>Wähle deinen Betreuer</h2><div id="cards"></div><button id="btn-select-back" class="hbtn">Zurück</button></div>
+      <!-- Visuelle Balance-Demo (B) — schließen mit Esc oder X -->
+      <div id="demo" class="overlay demo" hidden role="dialog" aria-modal="true" aria-labelledby="demo-h">
+        <div class="d-head"><h2 id="demo-h">Balance-Demo</h2><select id="demo-sc" aria-label="Szenario"></select><button id="demo-close" class="x" aria-label="Schließen">X</button></div>
+        <div id="demo-queue" class="d-queue"></div>
+        <div class="d-stage"><div id="demo-foes" class="d-side foes"></div><div id="demo-party" class="d-side party"></div></div>
+        <p id="demo-cap" class="d-cap"></p>
+        <div class="d-ctrl"><button id="demo-play" class="big primary">▶ Abspielen</button><button id="demo-step" class="big">Schritt</button><button id="demo-reset" class="big quiet">Neu starten</button><label>Tempo <input id="demo-speed" type="range" min="1" max="4" value="2"></label></div>
+      </div>
+
+      <!-- Admin- / Kreativ-Werkzeug (Code „ABC“) -->
+      <div id="admin" class="overlay admin" hidden role="dialog" aria-modal="true" aria-labelledby="admin-h">
+        <div class="mbox">
+          <div class="ph"><h2 id="admin-h">🛠️ Admin / Kreativ-Tool</h2><button id="admin-close" class="hbtn">Schließen</button></div>
+          <div class="pb" id="admin-body"></div>
+        </div>
+      </div>
 
       <!-- Pause-Menü -->
       <div id="pause" class="overlay pause" hidden role="dialog" aria-modal="true" aria-labelledby="pause-h">
@@ -75,7 +101,7 @@
             <div class="tabs" role="tablist">
               <button class="tab on" data-ptab="save" role="tab">Speichern</button>
               <button class="tab" data-ptab="load" role="tab">Laden</button>
-              <button class="tab" data-ptab="roles" role="tab">Lager-Aufgaben</button>
+              <button class="tab" data-ptab="roles" role="tab">Lager-Routinen</button>
             </div>
             <ol id="pause-slots" class="slots"></ol>
             <div id="pause-roles" hidden></div>
@@ -84,7 +110,6 @@
         </div>
       </div>
 
-      <!-- Sicherheitsabfrage (Überschreiben / Löschen) -->
       <div id="confirm" class="overlay confirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-t">
         <div class="mbox small"><p id="confirm-t"></p><div class="btns"><button id="confirm-yes" class="big primary">Ja</button><button id="confirm-no" class="big">Abbrechen</button></div></div>
       </div>
@@ -112,7 +137,7 @@
         <button data-k="left" aria-label="Links">◀</button><button data-k="right" aria-label="Rechts">▶</button>
         <button data-k="down+left" class="dg" aria-label="Runter links">◣</button><button data-k="down" aria-label="Runter">▼</button><button data-k="down+right" class="dg" aria-label="Runter rechts">◢</button>
       </div>
-      <div class="ab"><button class="m" data-k="KeyM">Menü</button><button class="b" data-k="ShiftLeft" aria-label="Sprinten">B</button><button class="a" data-k="KeyE" aria-label="Aktion">A</button></div>
+      <div class="ab"><button class="m" data-k="KeyP">Gruppe</button><button class="b" data-k="ShiftLeft" aria-label="Sprinten">B</button><button class="a" data-k="KeyE" aria-label="Aktion">A</button></div>
     </div>
   </section>
 </main>
@@ -120,34 +145,27 @@
 <!-- ================= INFO ================= -->
 <div id="info" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="info-h">
   <div class="mbox">
-    <div class="ph"><h2 id="info-h">Info</h2><button id="info-close" class="hbtn">Schließen</button></div>
+    <div class="ph"><h2 id="info-h">Info · V8.6</h2><button id="info-close" class="hbtn">Schließen</button></div>
     <div class="pb">
       <h3>Steuerung</h3>
-      <p>Laufen: WASD oder Pfeile, zwei Richtungen gleichzeitig laufen diagonal. Umschalt halten: sprinten (kostet Energie). E, Leertaste oder Enter: sprechen und untersuchen. 1–5: Hotbar. F: Fackel an oder aus. M: Menü. Esc: Pause. I: diese Info.<br>Auf dem Handy: Steuerkreuz (Ecken = diagonal), A = Aktion, B halten = sprinten.</p>
+      <p>Laufen: WASD oder Pfeile, zwei Richtungen gleichzeitig laufen diagonal. Umschalt halten: sprinten (kostet Energie). E, Leertaste oder Enter: sprechen und untersuchen. P: Gruppe & Inventar. T: Fackel an oder aus. B: Balance-Demo. 1–5: Hotbar. Esc: Fenster schließen oder Pause. I: diese Info.<br>Auf dem Handy: Steuerkreuz (Ecken = diagonal), A = Aktion, B halten = sprinten.</p>
       <h3>Kampf</h3>
-      <p>Rundenbasiert. Die Reihenfolge richtet sich strikt nach SPD. Befehle: 1 Angriff · 2 Spezial (60 Energie) · 3 Verteidigen (halber Schaden, +28 Energie) · 4 Items · 5 Fliehen. Q oder der Knopf „Auto“ lässt die Gruppe selbst kämpfen. Energie +10 pro Zug. Besessene laufen sichtbar über die Karte; wer sie berührt, kämpft. Sie zucken kurz, bevor sie losstürmen — dann ist noch Zeit zum Wegsprinten.</p>
+      <p>Rundenbasiert, Reihenfolge strikt nach SPD. Befehle: 1 ▶ Angriff · 2 ✦ Spezial (60 Energie, der Knopf leuchtet golden, sobald genug da ist) · 3 🛡 Verteidigen (halber Schaden, +28 Energie) · 4 🎒 Items · 5 🏃 Fliehen. Q oder „Auto“ lässt die Gruppe selbst kämpfen. Energie +10 pro Zug.</p>
+      <p>Ruhullah (Tank) zieht mit <b>Schildwall & Spott</b> drei Runden lang fast alle Einzelangriffe auf sich (Tiere greifen nur noch ihn an) und nimmt zwei Runden lang nur halben Schaden. Wenn er sich verteidigt, lenkt er die Gegner eine Runde lang leicht auf sich.</p>
+      <h3>Ausrüstung</h3>
+      <p>Jeder Betreuer trägt eine eigene Waffe und ein eigenes Rüstungsteil, jeweils Material-Stufe 1–3 und Schmiede-Level 1–5. Level kosten Geld, Stufe 2 braucht Rohes Eisenerz (Höhle 1), Stufe 3 Dunkelstahl-Barren (Waldstück 2). Die Rüstung stärkt je nach Klasse Verteidigung, Lebenspunkte, Geschwindigkeit oder Geisteskraft.</p>
       <h3>Energie und Erholung</h3>
-      <p>Energie lädt beim Laufen (+1 pro Feld), nicht im Stehen und nicht beim Sprinten. Aufheben, Sammeln, Holzhacken und Erz brechen kosten keine Energie. Gekochte Mahlzeiten geben sofort HP und Energie, die Pilzsuppe zusätzlich 30 Minuten lang mehr Regeneration. In jedem Schlafsack geht ein kurzes Nickerchen: +40 % Energie, +25 % HP, die Uhr bleibt stehen (kurze Pause bis zum nächsten).</p>
-      <h3>Nacht, Dschinn und die Blumenlichtung</h3>
-      <p>Nachts in den Wald nur mit Ayat al-Kursi und mindestens zu zweit. Nachts gibt es mehr Besessene, und sie sind aggressiver. Auf der Blumenlichtung im oberen Wald gibt es keine Besessenen — dort sitzt ein alter Mann mit langem Bart, der viel über sie weiß.</p>
-      <h3>Labyrinth und Fackeln</h3>
-      <p>Im Höhlenlabyrinth ist es völlig dunkel. Ohne brennende Fackel siehst du kaum etwas. Fackeln brennen begrenzt; Schmied Mustafa macht neue aus Brennholz. Wer einen Abschnitt bezwingt, löst einen Einsturz aus, der den Weg in tiefere Gebiete freilegt.</p>
+      <p>Energie lädt nur beim Laufen (+2,5 pro Feld), nicht im Stehen und nicht beim Sprinten. Aufheben, Sammeln, Holz, Erz, Truhen und der Geldbeutel kosten nie Energie. Pilzsuppe und Energydrink verstärken 30 Minuten lang die Regeneration. Nickerchen im Schlafsack: +40 % Energie, +25 % HP, die Uhr bleibt stehen.</p>
+      <h3>Nacht und Dungeons</h3>
+      <p>In den ersten drei Tagen bleibt nachts jeder im Lager. Später nur mit Ayat al-Kursi und mindestens zu zweit in den Wald. Auf der Blumenlichtung im Nordwald gibt es keine Besessenen — dort sitzt der Eremit. Höhle 1 wird mit jedem Schritt dunkler: ohne Fackel (T) siehst du kaum etwas.</p>
       <h3>Lager</h3>
-      <p>Jedes Gebäude und jedes Zelt ist begehbar, Eingang unten in der Mitte. Freunde, die nicht in deiner Gruppe sind, übernehmen Lager-Aufgaben (Feuerholz, Wache, Kochen, Erkundung) und bringen jeden Morgen etwas ein — einstellbar im Pause-Menü.</p>
+      <p>Alle Zelte und das Sanitärhaus sind begehbar. Die schwarze Tafel auf dem Platz hat täglich 8 Aufgaben. Freunde, die nicht in deiner Gruppe sind, gehen Lager-Routinen nach und bringen jeden Morgen etwas ein.</p>
       <h3>Läden</h3>
-      <p>Momo verkauft aus dem Kofferraum seines Autos Snacks, Zutaten und Fackeln wie bei Aldi oder Lidl, nur teurer. Der Typ im Kapuzenpulli nimmt nur Kronkorken und verkauft Verbotenes. Jeder Handel macht Ustadh Idris misstrauischer; wer Schmuggelware im Lager benutzt, kann erwischt werden und verliert Vertrauen.</p>
+      <p>Momo verkauft aus dem Kofferraum seines Autos Snacks, Zutaten und Fackeln — wie bei Aldi oder Lidl, nur teurer. Der Typ im Kapuzenpulli nimmt nur Kronkorken und verkauft Verbotenes; jeder Handel macht Ustadh Idris misstrauischer.</p>
       <h3>Speichern</h3>
-      <p>Drei Speicherplätze und ein Auto-Speicherpunkt. Speichern im Pause-Menü oder beim Speicher-Weisen im Moschee-Zelt, laden und löschen im Hauptmenü. Die Stände bleiben in diesem Browser.</p>
+      <p>Drei Speicherplätze und ein Auto-Speicherpunkt. Ältere Spielstände (V5/V6) erscheinen in der Ladeliste und werden übernommen.</p>
     </div>
   </div>
 </div>
-
-<!-- Module: reine Daten zuerst, dann Welt, Figuren, Kampf, Fortschritt, zuletzt der Game-Loop -->
-<script src="js/data.js"></script>
-<script src="js/map.js"></script>
-<script src="js/entities.js"></script>
-<script src="js/combat.js"></script>
-<script src="js/progression.js"></script>
-<script src="js/main.js"></script>
 </body>
 </html>
