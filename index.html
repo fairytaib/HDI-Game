@@ -20,7 +20,7 @@
 </head>
 <body>
 <main class="wrap">
-  <header class="top"><h1>Sommerzeltlager: Schatten im Wald</h1><p>Rundenbasiertes Top-Down-RPG · <span id="ver">V8.6</span></p></header>
+  <header class="top"><h1>Sommerzeltlager: Schatten im Wald</h1><p>Rundenbasiertes Top-Down-RPG · <span id="ver">V9.6</span></p></header>
 
   <section class="console" aria-label="Spiel">
     <!-- ================= HUD ================= -->
@@ -33,7 +33,7 @@
         <span id="hud-prot" class="chip prot" hidden>Ayat al-Kursi</span>
         <span id="hud-buff" class="chip buff" hidden></span>
         <span id="hud-torch" class="chip torch" hidden><i></i><span>Fackel</span></span>
-        <span class="hb"><button id="btn-admin" class="hbtn admin" hidden title="Admin- / Kreativ-Werkzeug">🛠</button><button id="btn-menu" class="hbtn" title="Gruppe & Inventar (P)">Gruppe</button><button id="btn-pause" class="hbtn" aria-label="Pause">Pause</button><button id="btn-info" class="hbtn" aria-haspopup="dialog">Info</button></span>
+        <span class="hb"><button id="btn-admin" class="hbtn admin" hidden title="Admin- / Kreativ-Tool (Code ABC bei jeder Nutzung)">🛠</button><button id="btn-menu" class="hbtn" title="Menü: Gruppe · Ausrüstung · Inventar (P)">Menü</button><button id="btn-pause" class="hbtn" aria-label="Pause">Pause</button><button id="btn-info" class="hbtn" aria-haspopup="dialog">Info</button></span>
       </div>
       <div id="hud-party" aria-label="Gruppe: HP und Energie"></div>
     </div>
@@ -76,9 +76,9 @@
         <div class="showcase-wrap"><p id="showcase-hint" class="note">Die fünf Betreuer — klicke auf einen, um mit ihm zu spielen.</p><div id="showcase" class="showcase" aria-label="Die fünf Betreuer"></div></div>
       </div>
 
-      <!-- Visuelle Balance-Demo (B) — schließen mit Esc oder X -->
+      <!-- Visuelle Balance-Demo (B) — oben der ESC-Knopf (auch Taste Esc oder X) -->
       <div id="demo" class="overlay demo" hidden role="dialog" aria-modal="true" aria-labelledby="demo-h">
-        <div class="d-head"><h2 id="demo-h">Balance-Demo</h2><select id="demo-sc" aria-label="Szenario"></select><button id="demo-close" class="x" aria-label="Schließen">X</button></div>
+        <div class="d-head"><h2 id="demo-h">Balance-Demo</h2><select id="demo-sc" aria-label="Szenario"></select><button id="demo-close" class="escbtn" aria-label="Demo schließen (Esc)"><kbd>ESC</kbd> Schließen</button></div>
         <div id="demo-queue" class="d-queue"></div>
         <div class="d-stage"><div id="demo-foes" class="d-side foes"></div><div id="demo-party" class="d-side party"></div></div>
         <p id="demo-cap" class="d-cap"></p>
@@ -137,7 +137,7 @@
         <button data-k="left" aria-label="Links">◀</button><button data-k="right" aria-label="Rechts">▶</button>
         <button data-k="down+left" class="dg" aria-label="Runter links">◣</button><button data-k="down" aria-label="Runter">▼</button><button data-k="down+right" class="dg" aria-label="Runter rechts">◢</button>
       </div>
-      <div class="ab"><button class="m" data-k="KeyP">Gruppe</button><button class="b" data-k="ShiftLeft" aria-label="Sprinten">B</button><button class="a" data-k="KeyE" aria-label="Aktion">A</button></div>
+      <div class="ab"><button class="m" data-k="KeyP">Menü</button><button class="b" data-k="ShiftLeft" aria-label="Sprinten">B</button><button class="a" data-k="KeyE" aria-label="Aktion">A</button></div>
     </div>
   </section>
 </main>
@@ -145,25 +145,27 @@
 <!-- ================= INFO ================= -->
 <div id="info" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="info-h">
   <div class="mbox">
-    <div class="ph"><h2 id="info-h">Info · V8.6</h2><button id="info-close" class="hbtn">Schließen</button></div>
+    <div class="ph"><h2 id="info-h">Info · V9.6</h2><button id="info-close" class="hbtn">Schließen</button></div>
     <div class="pb">
       <h3>Steuerung</h3>
-      <p>Laufen: WASD oder Pfeile, zwei Richtungen gleichzeitig laufen diagonal. Umschalt halten: sprinten (kostet Energie). E, Leertaste oder Enter: sprechen und untersuchen. P: Gruppe & Inventar. T: Fackel an oder aus. B: Balance-Demo. 1–5: Hotbar. Esc: Fenster schließen oder Pause. I: diese Info.<br>Auf dem Handy: Steuerkreuz (Ecken = diagonal), A = Aktion, B halten = sprinten.</p>
+      <p>Laufen: WASD oder Pfeile, zwei Richtungen gleichzeitig laufen diagonal. Umschalt halten: sprinten (kostet Energie). E, Leertaste oder Enter: sprechen und untersuchen. P: Menü mit den Reitern 👥 Gruppe, ⚔️ Ausrüstung und 🎒 Inventar (Figur wechseln mit ◀ / ▶, den Porträts oder Q / E). T: das beste Licht an oder aus. B: Balance-Demo (oben ESC zum Schließen). Esc: Fenster schließen oder Pause. I: diese Info.<br>Hotbar 1–5: Taste drücken nimmt den Gegenstand in die Hand bzw. macht das Licht an — dieselbe Taste noch einmal packt ihn weg. Essen fragt immer nach: [Ja, essen] oder [Nein, behalten].<br>Auf dem Handy: Steuerkreuz (Ecken = diagonal), A = Aktion, B halten = sprinten.</p>
       <h3>Kampf</h3>
-      <p>Rundenbasiert, Reihenfolge strikt nach SPD. Befehle: 1 ▶ Angriff · 2 ✦ Spezial (60 Energie, der Knopf leuchtet golden, sobald genug da ist) · 3 🛡 Verteidigen (halber Schaden, +28 Energie) · 4 🎒 Items · 5 🏃 Fliehen. Q oder „Auto“ lässt die Gruppe selbst kämpfen. Energie +10 pro Zug.</p>
+      <p>Rundenbasiert, Reihenfolge strikt nach SPD. Befehle: 1 ▶ Angriff · 2 ✦ Spezial (60 Energie, der Knopf leuchtet golden, sobald genug da ist) · 3 🛡 Verteidigen (halber Schaden, +28 Energie) · 4 🎒 Items · 5 🏃 Fliehen. Q oder „Auto“ lässt die Gruppe selbst kämpfen. Energie +10 pro Zug. Gelingt die Flucht, lösen sich die Gegner auf der Karte auf; danach habt ihr 4 Sekunden Ruhe, und neue Besessene tauchen frühestens 6 Felder entfernt auf.</p>
       <p>Ruhullah (Tank) zieht mit <b>Schildwall & Spott</b> drei Runden lang fast alle Einzelangriffe auf sich (Tiere greifen nur noch ihn an) und nimmt zwei Runden lang nur halben Schaden. Wenn er sich verteidigt, lenkt er die Gegner eine Runde lang leicht auf sich.</p>
+      <h3>Fünf Waldabschnitte, fünf Höhlen</h3>
+      <p>Nördlich des Lagers liegen fünf Waldabschnitte hintereinander: Kiefern & Eichen, Moos-Birken & Farn, Nebel-Tannen, Dornen-Mammutbäume in der Dämmerung und Schatten-Zedern mit Obsidian — jeder mit stärkeren Besessenen. In jedem Abschnitt führt eine Höhle linear und in Stufen hinab, wie in Pokémon, ohne Labyrinth. Ganz unten wartet ein Boss. Sein Puzzleteil öffnet am Ostrand eine Reihe Bäume zum nächsten Abschnitt. Das fünfte Teil verrät, wo der Bunker liegt.</p>
+      <h3>Licht in fünf Stufen</h3>
+      <p>Kerze (klein, flackernd) → Fackel → Öllampe (ruhig, golden) → Starke Sturmlaterne → Fette LED-Taschenlampe (fast der ganze Bildschirm). Kerzen und Fackeln brennen ab, ab der Öllampe hält das Licht dauerhaft. Kerzen und Fackeln verkauft Momo, Fackeln und die Öllampe schmiedet Mustafa; Laterne und LED-Lampe gibt es tief in den Höhlen, als Belohnung oder auf dem Schwarzmarkt.</p>
       <h3>Ausrüstung</h3>
-      <p>Jeder Betreuer trägt eine eigene Waffe und ein eigenes Rüstungsteil, jeweils Material-Stufe 1–3 und Schmiede-Level 1–5. Level kosten Geld, Stufe 2 braucht Rohes Eisenerz (Höhle 1), Stufe 3 Dunkelstahl-Barren (Waldstück 2). Die Rüstung stärkt je nach Klasse Verteidigung, Lebenspunkte, Geschwindigkeit oder Geisteskraft.</p>
+      <p>Jeder Betreuer trägt eine eigene Waffe und ein eigenes Rüstungsteil, jeweils Material-Stufe 1–3 und Schmiede-Level 1–5. Level kosten Geld, Stufe 2 braucht Rohes Eisenerz, Stufe 3 Dunkelstahl-Barren (Waldabschnitt 2 und tiefere Höhlen).</p>
       <h3>Energie und Erholung</h3>
       <p>Energie lädt nur beim Laufen (+2,5 pro Feld), nicht im Stehen und nicht beim Sprinten. Aufheben, Sammeln, Holz, Erz, Truhen und der Geldbeutel kosten nie Energie. Pilzsuppe und Energydrink verstärken 30 Minuten lang die Regeneration. Nickerchen im Schlafsack: +40 % Energie, +25 % HP, die Uhr bleibt stehen.</p>
-      <h3>Nacht und Dungeons</h3>
-      <p>In den ersten drei Tagen bleibt nachts jeder im Lager. Später nur mit Ayat al-Kursi und mindestens zu zweit in den Wald. Auf der Blumenlichtung im Nordwald gibt es keine Besessenen — dort sitzt der Eremit. Höhle 1 wird mit jedem Schritt dunkler: ohne Fackel (T) siehst du kaum etwas.</p>
       <h3>Lager</h3>
-      <p>Alle Zelte und das Sanitärhaus sind begehbar. Die schwarze Tafel auf dem Platz hat täglich 8 Aufgaben. Freunde, die nicht in deiner Gruppe sind, gehen Lager-Routinen nach und bringen jeden Morgen etwas ein.</p>
-      <h3>Läden</h3>
-      <p>Momo verkauft aus dem Kofferraum seines Autos Snacks, Zutaten und Fackeln — wie bei Aldi oder Lidl, nur teurer. Der Typ im Kapuzenpulli nimmt nur Kronkorken und verkauft Verbotenes; jeder Handel macht Ustadh Idris misstrauischer.</p>
+      <p>Jedes Gebäude ist ein begehbares Zelt (Moschee-, Küchen-, Sanitär- und Schmiede-Zelt, sieben Teilnehmer-Zelte). Unten am See liegt das senkrechte Beachvolleyballfeld mit quer gespanntem Netz, rechts daneben Richtung Wald das Lagerfeuer. Die schwarze Tafel auf dem Platz hat täglich 8 Aufgaben.</p>
+      <h3>Admin- / Kreativ-Tool</h3>
+      <p>🛠 öffnet es — der Code ABC wird bei jeder Nutzung neu abgefragt. „🔒 Ausschalten / Sperren“ meldet ab und schaltet alle Cheats aus (Noclip, Invincible, Unendlich Energie, Sofortsieg, 100 % Flucht, Tempo).</p>
       <h3>Speichern</h3>
-      <p>Drei Speicherplätze und ein Auto-Speicherpunkt. Ältere Spielstände (V5/V6) erscheinen in der Ladeliste und werden übernommen.</p>
+      <p>Drei Speicherplätze und ein Auto-Speicherpunkt. Ältere Spielstände (V5/V6/V8) werden übernommen.</p>
     </div>
   </div>
 </div>
