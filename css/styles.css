@@ -1,5 +1,5 @@
 /* =====================================================================
-   style.css — VIERZEHN NÄCHTE IM WALDLAGER · V6
+   css/styles.css — SOMMERZELTLAGER: SCHATTEN IM WALD · V9.6 (Grundlage aus V6, Ergänzungen V8.6 und V9.6 weiter unten)
    VOICE: warmes, leicht unheimliches 16-Bit-Abenteuer — Lagerfeuer gegen einen Wald, der zurückschaut.
    IDEA: eine Handheld-Konsole im Kiefernholz-Gehäuse; der Spielbildschirm ist das ganze Bild.
    COLOUR & TYPE: Kiefergrün, nachtblaue Dialogboxen mit cremefarbenem Doppelrand, Laternengold; Pixelify Sans.
@@ -386,3 +386,47 @@ body[data-mode=demo] .stage-chips,body[data-mode=admin] .stage-chips{display:non
 .b-log{max-height:5.4em;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;position:relative;z-index:0}
 .b-bottom{position:relative;z-index:1}
 @media (max-width:700px){.b-log{max-height:3.8em}}
+/* =================== V9.6 =================== */
+/* Kampf-Hintergründe der Waldabschnitte 2–5 */
+.bg-birch{background:radial-gradient(ellipse 60% 30% at 50% 62%,rgba(134,200,90,.35),transparent 70%),linear-gradient(180deg,#1e2a4b 0%,#2e5a6e 30%,#3a7a4a 54%,#2f5e26 57%,#1f4a1c 80%,#0e2410 100%)}
+.bg-fir{background:radial-gradient(ellipse 70% 40% at 50% 55%,rgba(220,228,240,.28),transparent 70%),linear-gradient(180deg,#2a3448 0%,#4e6070 35%,#6e8288 52%,#33555a 56%,#22403e 80%,#122422 100%)}
+.bg-redwood{background:radial-gradient(ellipse 60% 30% at 50% 62%,rgba(220,90,70,.3),transparent 70%),linear-gradient(180deg,#1a0e24 0%,#3e1a3a 30%,#6a2a3a 52%,#46242a 56%,#2a1c1c 80%,#140a0a 100%)}
+.bg-cedar{background:radial-gradient(ellipse 55% 28% at 50% 62%,rgba(120,100,180,.22),transparent 70%),linear-gradient(180deg,#06060e 0%,#10121e 35%,#1c2420 54%,#16221a 57%,#0e1612 80%,#05080a 100%)}
+.bg-cedar .b-sky,.bg-fir .b-sky{opacity:.35}
+/* Hotbar: Gegenstand in der Hand */
+.hotbar button.held{border-color:var(--gold,#e6c35a);box-shadow:0 0 0 2px rgba(230,195,90,.45),0 0 12px rgba(230,195,90,.5);background:linear-gradient(#3a3418,#1e1a0c)}
+/* Balance-Demo: ESC-Knopf oben */
+.d-esc{display:flex;justify-content:flex-end;margin:-2px 0 6px}
+.escbtn{background:#7a1f1f;color:#fff;border:2px solid #ffb4a0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;letter-spacing:.02em;cursor:pointer;box-shadow:0 3px 0 #3a0a0a}
+.escbtn kbd{background:#fff;color:#7a1f1f;border-radius:4px;padding:1px 6px;margin-right:6px;font-weight:800}
+.escbtn:hover,.escbtn:focus-visible{background:#a12a2a;outline:none}
+/* Admin: Sperren-Knopf und neue Zeilen */
+.adlock{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:8px;border:2px solid #a12a2a;border-radius:8px;background:rgba(122,31,31,.25)}
+.lockbtn{background:#a12a2a;color:#fff;border:2px solid #ffb4a0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.lockbtn:hover{background:#c23434}.adlock small{opacity:.85}
+.adrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.adrow button,.adrow select,.adrow input,#admin-body .roster input[type=number]{background:#1a2040;border:2px solid #5a6290;border-radius:6px;padding:5px 8px;color:var(--cream);font:inherit;min-height:34px}
+.adrow button:hover{border-color:var(--gold)}.adrow input[type=number]{width:5.5em}.adrow label.num input{width:3.6em}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 10px}.roster .rm{display:flex;align-items:center;gap:6px}.roster input[type=range]{flex:1}
+/* Menü: Figurenwahl, Charakterkarte, Fähigkeiten, Ausrüstungsplätze, Rucksack */
+.chsw{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:6px 0 8px}
+.chsw > button{background:#1a2040;border:2px solid #4a5280;border-radius:8px;color:var(--cream);font:inherit;min-height:40px;padding:2px 8px}
+.chsw .pt{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 6px}.chsw .pt.on{border-color:var(--gold);background:#2a2a14}
+.chsw canvas,.charcard canvas{image-rendering:pixelated;image-rendering:crisp-edges}.chsw canvas{width:32px;height:32px}.chsw small{font-size:11px}.chsw .hint{font-size:12px;opacity:.7;margin-left:6px}
+.charcard{display:flex;gap:12px;align-items:flex-start}.charcard canvas.big{width:96px;height:96px;background:radial-gradient(#2a3a5a,#141a30);border:2px solid #4a5280;border-radius:10px;flex:none}
+.cinfo{flex:1;min-width:0}.cinfo h3{margin:0 0 4px}.cinfo h3 small{font-weight:400;opacity:.8}.cinfo .sub{margin:0 0 3px;font-size:12px;opacity:.85}
+.sbar{display:grid;grid-template-columns:3.2em 1fr 4.5em;align-items:center;gap:6px;font-size:12px;margin:2px 0}
+.sbar i{display:block;height:8px;border-radius:4px;background:#0b0e1c;border:1px solid #3a4470;overflow:hidden}.sbar b{display:block;height:100%;background:linear-gradient(90deg,#6aa6dc,#9ad0ff)}
+.sbar.hp b{background:linear-gradient(90deg,#10b981,#34d399)}.sbar.en b{background:linear-gradient(90deg,#06b6d4,#facc15)}.sbar.xp b{background:linear-gradient(90deg,#a78bfa,#f0abfc)}.sbar em{font-style:normal;text-align:right}
+table.moves{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0 6px}table.moves th,table.moves td{border-bottom:1px solid #2a3260;padding:4px 6px;text-align:left;vertical-align:top}
+table.moves th{color:var(--gold);font-weight:600}table.moves tr.sp td{background:rgba(230,195,90,.08)}
+.slots2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.eslot{border:2px solid #4a5280;border-radius:10px;padding:8px 10px;background:linear-gradient(#161c38,#10142a);display:flex;flex-direction:column;gap:3px}
+.eslot .sl{font-size:12px;color:var(--gold)}.eslot small{font-size:12px;opacity:.9}.eslot .nx{opacity:.75}
+.pips i{display:inline-block;width:9px;height:9px;border-radius:2px;background:#1a2040;border:1px solid #5a6290;margin-right:2px;vertical-align:middle}.pips i.on{background:var(--gold,#e6c35a)}
+h3.cat{margin:10px 0 2px;font-size:14px;color:var(--gold)}#panel .row.held{outline:2px solid rgba(230,195,90,.55);border-radius:6px}
+@media (max-width:700px){.charcard canvas.big{width:72px;height:72px}table.moves{font-size:11.5px}}
+.admin .mbox{max-height:100%;width:min(760px,100%)}.admin .mbox .pb{min-height:0}
+.d-stage{overflow:auto}.d-head .escbtn{order:-1}
+@media (max-height:620px){.dc img{width:40px;height:40px}.dc{padding:3px 5px;font-size:11.5px}.d-stage{gap:6px}}
+@media (max-width:700px){.dc img{width:34px;height:34px}.dc .num{display:none}.dc{font-size:11px;padding:3px 4px;gap:1px}.d-head h2{font-size:18px}.d-ctrl .big{padding:6px 10px;font-size:14px;min-height:38px}.d-cap{font-size:13px;padding:6px 8px;min-height:0}.demo{gap:6px;padding:8px}}
